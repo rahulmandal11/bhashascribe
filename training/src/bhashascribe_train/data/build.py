@@ -11,6 +11,7 @@ from collections.abc import Iterable, Mapping
 from pathlib import Path
 from typing import Any
 
+import pyarrow.parquet as pq
 from datasets import Dataset, IterableDataset, concatenate_datasets, load_dataset_builder
 from huggingface_hub import get_token
 from transformers import AutoTokenizer
@@ -54,8 +55,14 @@ def _expected_size(total: int | None, cap: int | None) -> int:
     return min(total, cap) if cap is not None else total
 
 
-def kathbath_available() -> bool:
-    return get_token() is not None
+def kathbath_available(local_dir: Path | None = None) -> bool:
+    """Exported subset on disk, or a Hugging Face token for the gated mirror."""
+    return local_dir is not None or get_token() is not None
+
+
+def kathbath_local_rows(local_dir: Path, language: str, split: kathbath.KathbathSplit) -> int:
+    path = kathbath.local_file(local_dir, language, split)
+    return int(pq.ParquetFile(path).metadata.num_rows)
 
 
 def _source(ds: AnyDataset, size: int, cfg: DataConfig) -> SourceStream:
@@ -84,9 +91,19 @@ def build_train_streams(
             )
         if cfg.kathbath.enabled:
             cap = cfg.kathbath.max_samples_per_language
-            kb_total = split_size(kathbath.REPO_ID, get_language(lang).name.lower(), "train")
+            local = cfg.kathbath.local_dir
+            kb_total = (
+                kathbath_local_rows(local, lang, "train")
+                if local
+                else split_size(kathbath.REPO_ID, get_language(lang).name.lower(), "train")
+            )
             ds = kathbath.load_kathbath(
-                lang, "train", streaming=cfg.streaming, max_samples=cap, seed=cfg.seed
+                lang,
+                "train",
+                streaming=cfg.streaming,
+                max_samples=cap,
+                seed=cfg.seed,
+                local_dir=local,
             )
             streams[lang]["kathbath"] = _source(ds, _expected_size(kb_total, cap), cfg)
     return dict(streams)
@@ -115,7 +132,14 @@ def build_dev(cfg: DataConfig, tokenizer: TokenizerLike) -> Dataset:
             sources.append(fleurs.load_fleurs(lang, "validation", streaming=True, max_samples=n))
         if cfg.kathbath.enabled:
             sources.append(
-                kathbath.load_kathbath(lang, "valid", streaming=True, max_samples=n, seed=cfg.seed)
+                kathbath.load_kathbath(
+                    lang,
+                    "valid",
+                    streaming=True,
+                    max_samples=n,
+                    seed=cfg.seed,
+                    local_dir=cfg.kathbath.local_dir,
+                )
             )
         for raw in sources:
             processed = process(raw, tokenizer, cfg.filters.to_filter_config())
@@ -198,6 +222,7 @@ def main() -> None:
     parser.add_argument("--smoke", action="store_true", help="tiny run for a laptop CPU")
     parser.add_argument("--max_samples", type=int, help="cap samples per language per source")
     parser.add_argument("--no-kathbath", action="store_true")
+    parser.add_argument("--kathbath-dir", type=Path, help="exported Kathbath subset to read")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     for noisy in ("httpx", "httpx2", "huggingface_hub", "datasets"):
@@ -208,14 +233,20 @@ def main() -> None:
     if cap is not None:
         cfg = cfg.with_overrides(
             fleurs={"enabled": cfg.fleurs.enabled, "max_samples_per_language": cap},
-            kathbath={"enabled": cfg.kathbath.enabled, "max_samples_per_language": cap},
+            kathbath={**cfg.kathbath.model_dump(), "max_samples_per_language": cap},
             dev_samples_per_language=min(cfg.dev_samples_per_language, cap),
             streaming=True,
             materialize_sources=True,
         )
     if args.smoke:
         cfg = cfg.with_overrides(dev_samples_per_language=SMOKE_DEV_SAMPLES)
-    if cfg.kathbath.enabled and (args.no_kathbath or not kathbath_available()):
+    if args.kathbath_dir:
+        cfg = cfg.with_overrides(
+            kathbath={**cfg.kathbath.model_dump(), "local_dir": args.kathbath_dir}
+        )
+    if cfg.kathbath.enabled and (
+        args.no_kathbath or not kathbath_available(cfg.kathbath.local_dir)
+    ):
         if not args.no_kathbath:
             log.warning("no Hugging Face token found; skipping gated Kathbath (set HF_TOKEN)")
         cfg = cfg.with_overrides(kathbath={"enabled": False})

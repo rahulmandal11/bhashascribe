@@ -99,6 +99,11 @@ def standardize_kathbath_row(
     }
 
 
+def local_file(root: Path, language: str, split: KathbathSplit) -> Path:
+    """Where `kathbath_subset` writes (and `load_kathbath` reads) an exported split."""
+    return root / _hf_language_config(language) / f"{split}.parquet"
+
+
 def load_kathbath(
     language: str,
     split: KathbathSplit,
@@ -106,8 +111,18 @@ def load_kathbath(
     streaming: bool = True,
     max_samples: int | None = None,
     seed: int = 0,
+    local_dir: Path | None = None,
 ) -> AnyDataset:
-    ds = load_dataset(REPO_ID, _hf_language_config(language), split=split, streaming=streaming)
+    """Gated Hub mirror by default; `local_dir` reads a `kathbath_subset` export instead."""
+    if local_dir is not None:
+        ds = load_dataset(
+            "parquet",
+            data_files=str(local_file(local_dir, language, split)),
+            split="train",
+            streaming=streaming,
+        )
+    else:
+        ds = load_dataset(REPO_ID, _hf_language_config(language), split=split, streaming=streaming)
     audio_column = _audio_column(ds.features)
     ds = ds.cast_column(audio_column, Audio(decode=False))
     if max_samples is not None:

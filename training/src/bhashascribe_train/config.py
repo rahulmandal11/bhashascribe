@@ -16,6 +16,8 @@ class _Strict(BaseModel):
 class SourceConfig(_Strict):
     enabled: bool = True
     max_samples_per_language: int | None = Field(default=None, gt=0)
+    # Read an exported copy instead of the Hub (Kathbath on hosts without a token).
+    local_dir: Path | None = None
 
 
 class FiltersConfig(_Strict):
