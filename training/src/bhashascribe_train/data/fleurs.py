@@ -34,6 +34,14 @@ def _gender(value: Any) -> str:
     return "unknown"
 
 
+def unescape_csv_quotes(text: str) -> str:
+    """Undo CSV quoting left in some FLEURS transcripts: '"a ""b"" c"' -> 'a "b" c'."""
+    text = text.strip()
+    if len(text) >= 2 and text[0] == text[-1] == '"' and '""' in text:
+        return text[1:-1].replace('""', '"')
+    return text
+
+
 def standardize_fleurs_row(row: dict[str, Any], language: str, split: str) -> dict[str, Any]:
     audio = row.get("audio") or {}
     stem = PurePosixPath(audio.get("path") or row.get("path") or "").stem
@@ -45,7 +53,7 @@ def standardize_fleurs_row(row: dict[str, Any], language: str, split: str) -> di
         "split": split,
         "language": language,
         "task": "transcribe",
-        "text": normalize_transcript(row["raw_transcription"], language),
+        "text": normalize_transcript(unescape_csv_quotes(row["raw_transcription"]), language),
         # FLEURS does not publish speaker ids.
         "speaker_id": "",
         "gender": _gender(row.get("gender")),
@@ -104,7 +112,7 @@ def parse_fleurs_tsv(content: str) -> dict[str, str]:
     """Map sentence id -> raw transcription. Several recordings share one sentence."""
     references: dict[str, str] = {}
     for row in _tsv_rows(content):
-        references.setdefault(row[_TSV_ID], row[_TSV_RAW_TEXT].strip())
+        references.setdefault(row[_TSV_ID], unescape_csv_quotes(row[_TSV_RAW_TEXT]))
     return references
 
 

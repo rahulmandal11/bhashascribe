@@ -127,3 +127,15 @@ def test_refuses_path_traversal(tmp_path: Path) -> None:
     archive = _tar(tmp_path / "evil.tar", {"kb/hindi/test/../../../evil.txt": b"x"})
     with pytest.raises(ValueError, match="unsafe"):
         kathbath._extract_members(archive, {"hindi": tmp_path / "out"}, "", "test")
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ('"a ""quoted"" word"', 'a "quoted" word'),
+        ('plain "quoted" text', 'plain "quoted" text'),
+        ('"whole sentence in quotes"', '"whole sentence in quotes"'),
+    ],
+)
+def test_unescape_csv_quotes(raw: str, expected: str) -> None:
+    assert fleurs.unescape_csv_quotes(raw) == expected
