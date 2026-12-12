@@ -6,7 +6,7 @@ model was augmented with.
 """
 
 from dataclasses import dataclass
-from functools import cached_property
+from functools import cached_property, lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -45,9 +45,14 @@ class NoiseBank:
         return chosen
 
     def clip(self, index: int) -> npt.NDArray[np.float32]:
-        path = self.files[index % len(self.files)]
-        return decode_audio(None, str(path))
+        return _load(self.files[index % len(self.files)])
 
     def pick(self, key: str) -> npt.NDArray[np.float32]:
         """Deterministic clip per key, so the same utterance always gets the same noise."""
         return self.clip(int(stable_fraction(key, _SPLIT_SEED) * len(self.files)))
+
+
+# Training draws clips repeatedly; keep recently used ones decoded.
+@lru_cache(maxsize=256)
+def _load(path: Path) -> npt.NDArray[np.float32]:
+    return decode_audio(None, str(path))

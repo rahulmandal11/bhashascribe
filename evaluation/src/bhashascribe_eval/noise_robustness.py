@@ -16,9 +16,9 @@ import numpy.typing as npt
 from bhashascribe_eval.asr_eval import macro, score, transcribe_set
 from bhashascribe_eval.context import EvalContext
 from bhashascribe_eval.eval_sets import TestSetName, Utterance
-from bhashascribe_eval.noise_bank import NoiseBank, download_musan_noise
 from bhashascribe_train.augment import mix_at_snr, telephone_channel
 from bhashascribe_train.data.translation import stable_fraction
+from bhashascribe_train.noise_bank import NoiseBank, download_musan_noise
 
 SET: TestSetName = "fleurs_test"
 

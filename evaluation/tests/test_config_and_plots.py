@@ -2,7 +2,7 @@ from pathlib import Path
 
 from bhashascribe_eval import plots
 from bhashascribe_eval.config import EvalConfig, load_config
-from bhashascribe_eval.noise_bank import TEST_FRACTION, is_test_clip
+from bhashascribe_train.noise_bank import TEST_FRACTION, is_test_clip
 
 CONFIG = Path(__file__).parent.parent / "configs" / "eval.yaml"
 
