@@ -1,0 +1,46 @@
+"""Unified sample schema that every source loader maps into."""
+
+from typing import Literal, TypeAlias
+
+from datasets import Dataset, Features, IterableDataset, List, Value
+
+AnyDataset: TypeAlias = Dataset | IterableDataset
+
+Task = Literal["transcribe", "translate"]
+Gender = Literal["male", "female", "other", "unknown"]
+
+SAMPLING_RATE = 16_000
+
+# Raw audio is kept undecoded as bytes/path so the pipeline never depends on the
+# datasets audio backend (torchcodec); decoding happens in `audio.decode_audio`.
+RAW_FEATURES = Features(
+    {
+        "id": Value("string"),
+        # Utterances recorded from the same text share a group (FLEURS sentence id);
+        # leakage checks run on groups, not just utterance ids.
+        "group_id": Value("string"),
+        "source": Value("string"),
+        "split": Value("string"),
+        "language": Value("string"),
+        "task": Value("string"),
+        "text": Value("string"),
+        "speaker_id": Value("string"),
+        "gender": Value("string"),
+        "audio_bytes": Value("binary"),
+        "audio_path": Value("string"),
+    }
+)
+
+_METADATA_COLUMNS = [name for name in RAW_FEATURES if not name.startswith("audio_")]
+
+DECODED_FEATURES = Features(
+    {
+        **{name: RAW_FEATURES[name] for name in _METADATA_COLUMNS},
+        "audio": List(Value("float32")),
+        "duration": Value("float32"),
+    }
+)
+
+LABELLED_FEATURES = Features({**DECODED_FEATURES, "labels": List(Value("int32"))})
+
+METADATA_COLUMNS: tuple[str, ...] = tuple(_METADATA_COLUMNS)
