@@ -1,6 +1,6 @@
 .DEFAULT_GOAL := help
 
-.PHONY: help setup install lint format typecheck test dev clean
+.PHONY: help setup install lint format typecheck test data data-smoke eval eval-smoke dev clean
 
 help:
 	@echo "setup      install all dependencies and git hooks"
@@ -8,6 +8,10 @@ help:
 	@echo "lint       ruff lint + format check, mypy"
 	@echo "format     apply ruff fixes and formatting"
 	@echo "test       run all Python test suites"
+	@echo "data       build the processed training/dev sets (training/configs/data.yaml)"
+	@echo "data-smoke tiny data build for a quick end-to-end check"
+	@echo "eval       run every evaluation suite and render plots (evaluation/configs/eval.yaml)"
+	@echo "eval-smoke evaluation on 8 utterances per set"
 	@echo "dev        run the backend with auto-reload on :7860"
 	@echo "clean      remove tool caches"
 
@@ -35,6 +39,18 @@ test:
 	cd training && uv run pytest
 	cd evaluation && uv run pytest
 	cd backend && uv run pytest
+
+data:
+	cd training && uv run python -m bhashascribe_train.data.build --config configs/data.yaml --output ../data/processed --data-root ../data
+
+data-smoke:
+	cd training && uv run python -m bhashascribe_train.data.build --config configs/data.yaml --smoke --output ../data/smoke --data-root ../data
+
+eval:
+	cd evaluation && uv run python -m bhashascribe_eval.run_all --config configs/eval.yaml
+
+eval-smoke:
+	cd evaluation && uv run python -m bhashascribe_eval.run_all --config configs/eval.yaml --max-samples 8 --systems whisper-small --no-prepare
 
 dev:
 	cd backend && uv run uvicorn app.main:app --reload --port 7860

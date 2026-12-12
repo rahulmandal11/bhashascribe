@@ -52,3 +52,6 @@ hf_cache/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Evaluation smoke runs
+evaluation/results-smoke/
