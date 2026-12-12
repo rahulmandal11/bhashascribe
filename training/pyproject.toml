@@ -2,7 +2,7 @@
 name = "bhashascribe-train"
 version = "0.1.0"
 description = "Data pipeline, augmentation and LoRA fine-tuning for BhashaScribe"
-requires-python = ">=3.11,<3.12"
+requires-python = ">=3.11"
 dependencies = [
     "av>=18.1.1",
     "datasets>=5.2.0",
@@ -15,6 +15,15 @@ dependencies = [
     "soundfile>=0.14.0",
     "soxr>=1.2.0",
     "transformers>=5.27.1",
+]
+
+[project.optional-dependencies]
+train = [
+    "accelerate>=1.0",
+    "jiwer>=4.0.0",
+    "peft>=0.13",
+    "torch>=2.4",
+    "wandb>=0.18",
 ]
 
 [build-system]
@@ -35,5 +44,5 @@ strict = true
 mypy_path = "src"
 
 [[tool.mypy.overrides]]
-module = ["datasets", "datasets.*", "indicnlp.*", "pyarrow", "pyarrow.*", "soundfile", "soxr"]
+module = ["datasets", "datasets.*", "indicnlp.*", "peft", "peft.*", "pyarrow", "pyarrow.*", "soundfile", "soxr", "wandb", "wandb.*"]
 ignore_missing_imports = true

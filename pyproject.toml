@@ -18,6 +18,14 @@ members = ["training", "evaluation"]
 [tool.uv.sources]
 bhashascribe-train = { workspace = true }
 bhashascribe-eval = { workspace = true }
+# Local runs and CI only need CPU PyTorch; GPU training happens on Kaggle, which
+# brings its own CUDA build. Skips ~3 GB of CUDA wheels on Linux.
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [dependency-groups]
 dev = [
