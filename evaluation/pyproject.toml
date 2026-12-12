@@ -3,7 +3,20 @@ name = "bhashascribe-eval"
 version = "0.1.0"
 description = "Evaluation harness for BhashaScribe: ASR, noise robustness, LID, translation, latency"
 requires-python = ">=3.11,<3.12"
-dependencies = ["bhashascribe-train"]
+dependencies = [
+    "bhashascribe-train",
+    "faster-whisper>=1.2.1",
+    "jiwer>=4.0.0",
+    "matplotlib>=3.11.2",
+    "nvidia-cublas-cu12==12.9.2.10 ; sys_platform == 'win32'",
+    "nvidia-cudnn-cu12>=9.28 ; sys_platform == 'win32'",
+    "psutil>=7.2.2",
+    "pydantic>=2.14.4",
+    "pyyaml>=6.0.4",
+    "sacrebleu>=2.6.0",
+    "scikit-learn>=1.9.1",
+    "tqdm>=4.70.1",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -23,3 +36,7 @@ addopts = "-ra"
 python_version = "3.11"
 strict = true
 mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["ctranslate2", "datasets", "datasets.*", "faster_whisper", "faster_whisper.*", "indicnlp.*", "pyarrow", "pyarrow.*", "soundfile", "soxr"]
+ignore_missing_imports = true

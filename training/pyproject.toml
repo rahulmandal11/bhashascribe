@@ -3,7 +3,19 @@ name = "bhashascribe-train"
 version = "0.1.0"
 description = "Data pipeline, augmentation and LoRA fine-tuning for BhashaScribe"
 requires-python = ">=3.11,<3.12"
-dependencies = []
+dependencies = [
+    "av>=18.1.1",
+    "datasets>=5.2.0",
+    "huggingface-hub>=2.7.0",
+    "indic-nlp-library>=0.92",
+    "numpy>=2.4.6",
+    "pydantic>=2.14.4",
+    "pyyaml>=6.0.4",
+    "scipy>=1.17.1",
+    "soundfile>=0.14.0",
+    "soxr>=1.2.0",
+    "transformers>=5.27.1",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -14,9 +26,14 @@ packages = ["src/bhashascribe_train"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra"
+addopts = "-ra -m \"not network\""
+markers = ["network: needs Hugging Face Hub access (deselected by default)"]
 
 [tool.mypy]
 python_version = "3.11"
 strict = true
 mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["datasets", "datasets.*", "indicnlp.*", "pyarrow", "pyarrow.*", "soundfile", "soxr"]
+ignore_missing_imports = true
