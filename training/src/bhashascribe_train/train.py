@@ -50,7 +50,7 @@ def smoke_overrides(cfg: TrainConfig, cap: int) -> TrainConfig:
         use_musan=False,
         data={
             "fleurs": {"enabled": True, "max_samples_per_language": cap},
-            "kathbath": {"enabled": cfg.data.kathbath.enabled, "max_samples_per_language": cap},
+            "kathbath": {**cfg.data.kathbath.model_dump(), "max_samples_per_language": cap},
             "dev_samples_per_language": SMOKE_DEV_SAMPLES // 2,
             "materialize_sources": True,
         },
@@ -135,6 +135,7 @@ def main() -> None:
     parser.add_argument("--hub_repo", help="private HF repo for checkpoints and the best adapter")
     parser.add_argument("--resume_from_hub", action="store_true")
     parser.add_argument("--report_to", choices=["wandb", "none"])
+    parser.add_argument("--kathbath_dir", type=Path, help="exported Kathbath subset to read")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     for noisy in ("httpx", "httpx2", "huggingface_hub", "datasets"):
@@ -150,9 +151,13 @@ def main() -> None:
         overrides["optim"] = {"max_steps": args.max_steps}
     if args.hub_repo:
         overrides["hub"] = {"repo_id": args.hub_repo}
-    if cfg.data.kathbath.enabled and not kathbath_available():
-        log.warning("no Hugging Face token found; training without gated Kathbath")
-        overrides["data"] = {"kathbath": {"enabled": False}}
+    kathbath_cfg = cfg.data.kathbath.model_dump()
+    if args.kathbath_dir:
+        kathbath_cfg["local_dir"] = args.kathbath_dir
+    if kathbath_cfg["enabled"] and not kathbath_available(kathbath_cfg["local_dir"]):
+        log.warning("no Hugging Face token or exported subset; training without Kathbath")
+        kathbath_cfg["enabled"] = False
+    overrides["data"] = {"kathbath": kathbath_cfg}
     cfg = cfg.with_overrides(**overrides) if overrides else cfg
 
     output_dir = cfg.output_dir
@@ -178,7 +183,12 @@ def main() -> None:
     max_steps = plan_steps(cfg, sizes)
     log.info("training on %s for %d steps (batch %d)", sizes, max_steps, cfg.effective_batch_size)
 
-    noise_bank = NoiseBank(download_musan_noise(), split="train") if cfg.use_musan else None
+    noise_bank = None
+    if cfg.use_musan:
+        try:
+            noise_bank = NoiseBank(download_musan_noise(), split="train")
+        except Exception as err:  # augmentation degrades gracefully without MUSAN
+            log.warning("MUSAN noise unavailable (%s); training without noise mixing", err)
     augmenter = Augmenter(
         cfg.augment, noise_bank, rng=np.random.default_rng(cfg.seed + resumed_step)
     )
