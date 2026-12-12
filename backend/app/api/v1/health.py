@@ -1,0 +1,14 @@
+from fastapi import APIRouter, Request
+
+from app import __version__
+from app.schemas.health import HealthResponse
+
+router = APIRouter(tags=["system"])
+
+
+@router.get("/health", response_model=HealthResponse)
+async def health(request: Request) -> HealthResponse:
+    return HealthResponse(
+        version=__version__,
+        model_loaded=getattr(request.app.state, "model", None) is not None,
+    )
