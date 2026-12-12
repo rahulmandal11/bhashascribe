@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+.vercel/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Training artefacts and caches
+# Anchored so the bhashascribe_train.data package is not ignored
+/data/
+/training/data/
+wandb/
+outputs/
+checkpoints/
+hf_cache/
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+
+# Audio and video: only small generated test fixtures are committed
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.opus
+*.flac
+*.webm
+*.mp4
+!**/tests/fixtures/**
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
