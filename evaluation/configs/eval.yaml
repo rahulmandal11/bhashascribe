@@ -1,0 +1,36 @@
+eval:
+  data_root: ../data
+  cache_dir: ../data/eval_cache
+  device: auto        # cuda when available, else cpu
+  beam_size: 5
+  seed: 1234
+  languages: [hi, bn, mr, gu, ta]
+  test_sets: [fleurs_test, kathbath_clean, kathbath_noisy]
+
+  # Fixed-seed sample per (test set, language). Every suite and system scores a
+  # prefix of this same sample, so comparisons are always paired.
+  max_samples_per_set: 400
+
+  systems:
+    whisper-small:
+      model: Systran/faster-whisper-small
+    whisper-large-v3:
+      model: Systran/faster-whisper-large-v3
+      compute_type: int8_float16   # fits a 6 GB GPU
+      max_samples: 100             # reference model, scored on a subset
+
+  baseline: whisper-small
+  candidate: null                  # set to bhashascribe after training
+
+  asr: {max_samples: null}
+  lid: {max_samples: null}
+  translation: {max_samples: null}
+  noise:
+    systems: [whisper-small]
+    snrs: [20, 10, 5, 0]
+    phone: true
+    max_samples: 150
+  latency:
+    systems: [whisper-small]
+    clip_seconds: 30
+    repeats: 3
