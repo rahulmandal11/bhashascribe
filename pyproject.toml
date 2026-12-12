@@ -1,0 +1,28 @@
+[project]
+name = "bhashascribe"
+version = "0.1.0"
+description = "Multilingual Indian speech recognition and translation"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+license = "MIT"
+
+# Training and evaluation share a workspace (and one lockfile) because evaluation
+# reuses the training normaliser. The backend is deployed on its own, so it keeps
+# a separate project and lockfile under backend/.
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["training", "evaluation"]
+
+[tool.uv.sources]
+bhashascribe-train = { workspace = true }
+bhashascribe-eval = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "mypy>=1.13",
+    "pre-commit>=4.0",
+    "pytest>=8.3",
+    "ruff>=0.8",
+]

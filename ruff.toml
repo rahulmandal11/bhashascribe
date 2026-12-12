@@ -1,0 +1,22 @@
+target-version = "py311"
+line-length = 100
+extend-exclude = ["frontend", "notebooks"]
+
+[lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes
+    "I",        # isort
+    "B",        # bugbear
+    "UP",       # pyupgrade
+    "SIM",      # simplify
+    "C4",       # comprehensions
+    "PTH",      # prefer pathlib
+    "RUF",
+]
+
+[lint.per-file-ignores]
+"**/tests/**" = ["B011"]
+
+[lint.isort]
+known-first-party = ["bhashascribe_train", "bhashascribe_eval", "app"]
