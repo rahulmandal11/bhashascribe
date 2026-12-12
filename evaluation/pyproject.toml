@@ -1,0 +1,25 @@
+[project]
+name = "bhashascribe-eval"
+version = "0.1.0"
+description = "Evaluation harness for BhashaScribe: ASR, noise robustness, LID, translation, latency"
+requires-python = ">=3.11,<3.12"
+dependencies = ["bhashascribe-train"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bhashascribe_eval"]
+
+[tool.uv.sources]
+bhashascribe-train = { workspace = true }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+mypy_path = "src"
