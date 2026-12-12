@@ -1,0 +1,30 @@
+data:
+  languages: [hi, bn, mr, gu, ta]
+  seed: 42
+  # Stream from the Hub so the full mix fits Kaggle's disk limits.
+  streaming: true
+  shuffle_buffer: 1000
+  tokenizer: openai/whisper-small
+
+  # p(language) ~ n_language ** alpha; < 1 up-weights smaller languages.
+  language_alpha: 0.7
+  # Share of FLEURS train audio duplicated as speech -> English translate examples.
+  translation_fraction: 0.18
+
+  filters:
+    min_duration: 1.0
+    max_duration: 30.0
+    max_label_tokens: 448
+    # Majority native script: allows code-mixed English words, rejects wrong-script text.
+    min_script_ratio: 0.5
+
+  fleurs:
+    enabled: true
+    max_samples_per_language: null   # all of it, ~10 h per language
+
+  kathbath:
+    enabled: true
+    # Kathbath utterances average ~6 s, so 5000 is roughly 8 h per language.
+    max_samples_per_language: 5000
+
+  dev_samples_per_language: 100
