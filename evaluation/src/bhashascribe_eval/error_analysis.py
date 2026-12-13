@@ -95,7 +95,8 @@ def _errors(records: list[Record], language: str) -> list[Record]:
     ]
 
 
-def analyse(ctx: EvalContext, system: str) -> dict[str, Any]:
+def analyse(ctx: EvalContext, system: str, baseline: str | None = None) -> dict[str, Any]:
+    """Bucket a sample of `system`'s errors; examples also carry `baseline`'s output."""
     cfg = ctx.config
     result: dict[str, Any] = {}
     for set_name in SETS:
@@ -105,6 +106,10 @@ def analyse(ctx: EvalContext, system: str) -> dict[str, Any]:
         for lang in cfg.languages:
             recs = read_records(ctx.predictions_path(system, "asr", f"{set_name}-{lang}"))
             errs = _errors(recs, lang)
+            base: dict[str, str] = {}
+            if baseline:
+                base_path = ctx.predictions_path(baseline, "asr", f"{set_name}-{lang}")
+                base = {r["id"]: r["hyp"] for r in read_records(base_path)}
             sample = random.Random(cfg.seed).sample(errs, min(SAMPLES_PER_LANGUAGE, len(errs)))
             counts: Counter[str] = Counter()
             examples: dict[str, list[dict[str, str]]] = {b: [] for b in BUCKETS}
@@ -112,7 +117,10 @@ def analyse(ctx: EvalContext, system: str) -> dict[str, Any]:
                 for b in buckets_for(r["ref"], r["hyp"], lang):
                     counts[b] += 1
                     if len(examples[b]) < EXAMPLES_PER_BUCKET:
-                        examples[b].append({"id": r["id"], "ref": r["ref"], "hyp": r["hyp"]})
+                        example = {"id": r["id"], "ref": r["ref"], "hyp": r["hyp"]}
+                        if r["id"] in base:
+                            example["base"] = base[r["id"]]
+                        examples[b].append(example)
             per_lang[lang] = {
                 "utterances": len(recs),
                 "with_errors": len(errs),
@@ -124,11 +132,15 @@ def analyse(ctx: EvalContext, system: str) -> dict[str, Any]:
     return result
 
 
-def render_markdown(analysis: dict[str, Any], system: str) -> str:
+def render_markdown(analysis: dict[str, Any], system: str, baseline: str | None = None) -> str:
+    compared = (
+        f" Examples show the reference, `{baseline}` (base) and `{system}`." if baseline else ""
+    )
     lines = [
         "# Error analysis",
         "",
-        f"System: `{system}`. Up to {SAMPLES_PER_LANGUAGE} erroneous utterances sampled per "
+        f"System: `{system}`.{compared} Up to {SAMPLES_PER_LANGUAGE} erroneous utterances "
+        "sampled per "
         "language and test set (fixed seed), bucketed automatically. Buckets overlap; "
         "named entities are left for manual review.",
         "",
@@ -153,15 +165,19 @@ def render_markdown(analysis: dict[str, Any], system: str) -> str:
                 lines.append("")
                 for ex in examples:
                     lines.append(f"- ref: {ex['ref']}")
-                    lines.append(f"  hyp: {ex['hyp']}")
+                    if "base" in ex:
+                        lines.append(f"  base: {ex['base']}")
+                    lines.append(f"  {'ours' if 'base' in ex else 'hyp'}: {ex['hyp']}")
                 lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 
 
 def run(ctx: EvalContext) -> dict[str, Any]:
-    system = ctx.config.candidate or ctx.config.baseline
-    analysis = analyse(ctx, system)
+    cfg = ctx.config
+    system = cfg.candidate or cfg.baseline
+    baseline = cfg.baseline if cfg.candidate and cfg.baseline in cfg.systems else None
+    analysis = analyse(ctx, system, baseline)
     (ctx.results_dir / "error_analysis.md").write_text(
-        render_markdown(analysis, system), encoding="utf-8"
+        render_markdown(analysis, system, baseline), encoding="utf-8"
     )
-    return {"meta": ctx.meta(), "system": system, "sets": analysis}
+    return {"meta": ctx.meta(), "system": system, "baseline": baseline, "sets": analysis}

@@ -8,7 +8,7 @@ import pytest
 
 from bhashascribe_eval import error_analysis, fairness, lid_eval, translation_eval
 from bhashascribe_eval.asr_eval import compare, macro, score
-from bhashascribe_eval.config import EvalConfig
+from bhashascribe_eval.config import EvalConfig, SystemSpec
 from bhashascribe_eval.context import EvalContext
 from bhashascribe_eval.eval_sets import Utterance
 from bhashascribe_eval.predictions import Record, read_records, run_cached
@@ -130,3 +130,32 @@ def test_error_analysis_report(ctx: EvalContext) -> None:
     report = (ctx.results_dir / "error_analysis.md").read_text(encoding="utf-8")
     assert report.startswith("# Error analysis")
     assert "| hi | 5 / 5 |" in report
+
+
+def test_error_analysis_shows_the_baseline_beside_the_candidate(tmp_path: Path) -> None:
+    cfg = EvalConfig(
+        data_root=tmp_path / "data",
+        cache_dir=tmp_path / "cache",
+        languages=("hi",),
+        test_sets=("fleurs_test",),
+        systems={
+            "whisper-small": SystemSpec(model="base"),
+            "ours": SystemSpec(model="ours"),
+        },
+        candidate="ours",
+    )
+    ctx = EvalContext(cfg, tmp_path)
+    ref = "मेरा नाम राम है"
+    _write(
+        ctx.predictions_path("whisper-small", "asr", "fleurs_test-hi"),
+        [{"id": "u0", "ref": ref, "hyp": "मेरा राम"}],
+    )
+    _write(
+        ctx.predictions_path("ours", "asr", "fleurs_test-hi"),
+        [{"id": "u0", "ref": ref, "hyp": "मेरा नाम है"}],
+    )
+    out = error_analysis.run(ctx)
+    assert out["baseline"] == "whisper-small"
+    report = (ctx.results_dir / "error_analysis.md").read_text(encoding="utf-8")
+    assert "  base: मेरा राम" in report
+    assert "  ours: मेरा नाम है" in report
