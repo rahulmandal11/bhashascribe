@@ -11,6 +11,11 @@ Gender = Literal["male", "female", "other", "unknown"]
 
 SAMPLING_RATE = 16_000
 
+# Rows per parquet read. The readers otherwise take a whole row group at once, and a
+# FLEURS row group is ~1000 clips (~750 MB); with one stream per language, source and
+# task in flight that alone exhausts host RAM.
+PARQUET_READ_ROWS = 64
+
 # Raw audio is kept undecoded as bytes/path so the pipeline never depends on the
 # datasets audio backend (torchcodec); decoding happens in `audio.decode_audio`.
 RAW_FEATURES = Features(

@@ -18,7 +18,7 @@ from typing import Any, Literal
 
 from datasets import Audio, Dataset, load_dataset
 
-from bhashascribe_train.data.schema import RAW_FEATURES, AnyDataset
+from bhashascribe_train.data.schema import PARQUET_READ_ROWS, RAW_FEATURES, AnyDataset
 from bhashascribe_train.data.text import normalize_transcript
 from bhashascribe_train.download import download
 from bhashascribe_train.languages import get_language
@@ -120,9 +120,16 @@ def load_kathbath(
             data_files=str(local_file(local_dir, language, split)),
             split="train",
             streaming=streaming,
+            batch_size=PARQUET_READ_ROWS,
         )
     else:
-        ds = load_dataset(REPO_ID, _hf_language_config(language), split=split, streaming=streaming)
+        ds = load_dataset(
+            REPO_ID,
+            _hf_language_config(language),
+            split=split,
+            streaming=streaming,
+            batch_size=PARQUET_READ_ROWS,
+        )
     audio_column = _audio_column(ds.features)
     ds = ds.cast_column(audio_column, Audio(decode=False))
     if max_samples is not None:

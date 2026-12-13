@@ -13,7 +13,7 @@ import pyarrow.parquet as pq
 from datasets import Audio, load_dataset
 from huggingface_hub import hf_hub_download, snapshot_download
 
-from bhashascribe_train.data.schema import RAW_FEATURES, AnyDataset
+from bhashascribe_train.data.schema import PARQUET_READ_ROWS, RAW_FEATURES, AnyDataset
 from bhashascribe_train.data.text import normalize_transcript
 from bhashascribe_train.languages import get_language
 
@@ -91,7 +91,13 @@ def load_fleurs(
 ) -> AnyDataset:
     config = get_language(language).fleurs_config
     files = local_parquet_files(config, split)
-    ds = load_dataset("parquet", data_files=files, split="train", streaming=streaming)
+    ds = load_dataset(
+        "parquet",
+        data_files=files,
+        split="train",
+        streaming=streaming,
+        batch_size=PARQUET_READ_ROWS,
+    )
     ds = ds.cast_column("audio", Audio(decode=False))
     if max_samples is not None:
         ds = ds.take(max_samples) if streaming else ds.select(range(min(max_samples, len(ds))))
