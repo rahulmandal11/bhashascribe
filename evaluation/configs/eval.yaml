@@ -18,19 +18,22 @@ eval:
       model: Systran/faster-whisper-large-v3
       compute_type: int8_float16   # fits a 6 GB GPU
       max_samples: 100             # reference model, scored on a subset
+    bhashascribe:
+      # Built by `python -m bhashascribe_train.merge_export` from the best adapter.
+      model: ../data/models/bhashascribe-whisper-small/ct2
 
   baseline: whisper-small
-  candidate: null                  # set to bhashascribe after training
+  candidate: bhashascribe
 
   asr: {max_samples: null}
   lid: {max_samples: null}
   translation: {max_samples: null}
   noise:
-    systems: [whisper-small]
+    systems: [whisper-small, bhashascribe]
     snrs: [20, 10, 5, 0]
     phone: true
     max_samples: 150
   latency:
-    systems: [whisper-small]
+    systems: [whisper-small, bhashascribe]
     clip_seconds: 30
     repeats: 3
