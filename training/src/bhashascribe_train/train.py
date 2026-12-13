@@ -23,6 +23,7 @@ from transformers import (
     WhisperProcessor,
     set_seed,
 )
+from transformers.trainer_utils import get_last_checkpoint
 
 from bhashascribe_train.augment import Augmenter
 from bhashascribe_train.collator import WhisperCollator
@@ -88,6 +89,14 @@ def fetch_from_hub(repo_id: str, local_dir: Path) -> tuple[Path | None, dict[str
     return (checkpoint if (checkpoint / "trainer_state.json").exists() else None), best
 
 
+def local_checkpoint(output_dir: Path) -> tuple[Path | None, dict[str, Any]]:
+    """The newest `checkpoint-*` in output_dir and the best-so-far record, if any."""
+    last = get_last_checkpoint(str(output_dir)) if output_dir.is_dir() else None  # type: ignore[no-untyped-call]
+    best_file = output_dir / BEST_FILE
+    best = json.loads(best_file.read_text(encoding="utf-8")) if best_file.exists() else {}
+    return (Path(last) if last else None), best
+
+
 def checkpoint_step(checkpoint: Path | None) -> int:
     if checkpoint is None:
         return 0
@@ -136,6 +145,9 @@ def main() -> None:
     parser.add_argument("--output_dir", type=Path)
     parser.add_argument("--hub_repo", help="private HF repo for checkpoints and the best adapter")
     parser.add_argument("--resume_from_hub", action="store_true")
+    parser.add_argument(
+        "--resume", action="store_true", help="continue from the newest checkpoint in output_dir"
+    )
     parser.add_argument("--report_to", choices=["wandb", "none"])
     parser.add_argument("--kathbath_dir", type=Path, help="exported Kathbath subset to read")
     args = parser.parse_args()
@@ -170,6 +182,9 @@ def main() -> None:
         if not cfg.hub.repo_id:
             parser.error("--resume_from_hub needs hub.repo_id or --hub_repo")
         checkpoint, best = fetch_from_hub(cfg.hub.repo_id, output_dir / "hub")
+        log.info("resuming from %s (best so far: %s)", checkpoint, best.get("wer_macro"))
+    elif args.resume:
+        checkpoint, best = local_checkpoint(output_dir)
         log.info("resuming from %s (best so far: %s)", checkpoint, best.get("wer_macro"))
     resumed_step = checkpoint_step(checkpoint)
 

@@ -81,6 +81,16 @@ def test_checkpoint_step(tmp_path: Path) -> None:
     assert train.checkpoint_step(tmp_path) == 1500
 
 
+def test_local_checkpoint_picks_newest_and_best(tmp_path: Path) -> None:
+    assert train.local_checkpoint(tmp_path / "missing") == (None, {})
+    for step in (500, 1000):
+        (tmp_path / f"checkpoint-{step}").mkdir()
+    (tmp_path / "best.json").write_text(json.dumps({"wer_macro": 0.41}), encoding="utf-8")
+    checkpoint, best = train.local_checkpoint(tmp_path)
+    assert checkpoint == tmp_path / "checkpoint-1000"
+    assert best == {"wer_macro": 0.41}
+
+
 def test_report_to(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("WANDB_API_KEY", raising=False)
     assert train.report_to(None) == []
