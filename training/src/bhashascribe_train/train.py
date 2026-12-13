@@ -96,7 +96,9 @@ def checkpoint_step(checkpoint: Path | None) -> int:
 
 
 def load_model(cfg: TrainConfig) -> PeftModel:
-    model = WhisperForConditionalGeneration.from_pretrained(cfg.base_model)
+    # transformers swaps layers for prebuilt Hub GPU kernels by default; keep the stock
+    # PyTorch modules so training is the same on any GPU and needs no extra download.
+    model = WhisperForConditionalGeneration.from_pretrained(cfg.base_model, use_kernels=False)
     # Language and task come from each label's prefix tokens, never from fixed config.
     model.config.forced_decoder_ids = None
     model.config.use_cache = False
