@@ -3,6 +3,7 @@
 from typing import Literal, TypeAlias
 
 from datasets import Dataset, Features, IterableDataset, List, Value
+from pyarrow.dataset import ParquetFragmentScanOptions
 
 AnyDataset: TypeAlias = Dataset | IterableDataset
 
@@ -15,6 +16,9 @@ SAMPLING_RATE = 16_000
 # FLEURS row group is ~1000 clips (~750 MB); with one stream per language, source and
 # task in flight that alone exhausts host RAM.
 PARQUET_READ_ROWS = 64
+# Arrow pre-buffers every row group of a file when a scan starts, so one open stream
+# would hold its whole file (~1.5 GB for a FLEURS language) in RAM.
+STREAMING_SCAN = ParquetFragmentScanOptions(pre_buffer=False)
 
 # Raw audio is kept undecoded as bytes/path so the pipeline never depends on the
 # datasets audio backend (torchcodec); decoding happens in `audio.decode_audio`.

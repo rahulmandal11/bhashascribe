@@ -18,7 +18,12 @@ from typing import Any, Literal
 
 from datasets import Audio, Dataset, load_dataset
 
-from bhashascribe_train.data.schema import PARQUET_READ_ROWS, RAW_FEATURES, AnyDataset
+from bhashascribe_train.data.schema import (
+    PARQUET_READ_ROWS,
+    RAW_FEATURES,
+    STREAMING_SCAN,
+    AnyDataset,
+)
 from bhashascribe_train.data.text import normalize_transcript
 from bhashascribe_train.download import download
 from bhashascribe_train.languages import get_language
@@ -121,6 +126,7 @@ def load_kathbath(
             split="train",
             streaming=streaming,
             batch_size=PARQUET_READ_ROWS,
+            fragment_scan_options=STREAMING_SCAN,
         )
     else:
         ds = load_dataset(
@@ -129,15 +135,17 @@ def load_kathbath(
             split=split,
             streaming=streaming,
             batch_size=PARQUET_READ_ROWS,
+            fragment_scan_options=STREAMING_SCAN,
         )
     audio_column = _audio_column(ds.features)
     ds = ds.cast_column(audio_column, Audio(decode=False))
     if max_samples is not None:
         # Shards are ordered by speaker, so sample after shuffling to spread speakers.
-        if streaming:
-            # An export is already shuffled, and its buffer holds whole clips in RAM.
-            buffer = 1_000 if local_dir is not None else 10_000
-            ds = ds.shuffle(seed=seed, buffer_size=buffer).take(max_samples)
+        if streaming and local_dir is not None:
+            # An export is already a shuffled sample; a buffer would only hold clips in RAM.
+            ds = ds.take(max_samples)
+        elif streaming:
+            ds = ds.shuffle(seed=seed, buffer_size=10_000).take(max_samples)
         else:
             ds = ds.shuffle(seed=seed).select(range(min(max_samples, len(ds))))
     columns = list(ds.column_names or ds.features)
