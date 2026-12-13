@@ -9,7 +9,7 @@ import hashlib
 from collections.abc import Mapping
 from typing import Any
 
-from bhashascribe_train.data.schema import RAW_FEATURES, AnyDataset
+from bhashascribe_train.data.schema import PARQUET_READ_ROWS, RAW_FEATURES, AnyDataset
 
 
 def stable_fraction(key: str, seed: int) -> float:
@@ -48,6 +48,8 @@ def add_translation_samples(
     return ds.map(
         _expand_batch,
         batched=True,
+        # The default 1000-row batch holds ~750 MB of raw FLEURS audio per stream.
+        batch_size=PARQUET_READ_ROWS,
         fn_kwargs={"english": english, "fraction": fraction, "seed": seed},
         features=RAW_FEATURES,
     )
