@@ -28,6 +28,8 @@ log = logging.getLogger(__name__)
 
 # Download this many times the needed rows so the sample is not just whole shards.
 OVERSAMPLE = 1.5
+# Streaming readers load a row group at a time; small groups keep that to a few MB.
+ROW_GROUP_ROWS = 256
 
 
 def spread_indices(n_shards: int, k: int) -> list[int]:
@@ -66,7 +68,7 @@ def export_split(language: str, split: KathbathSplit, samples: int, output: Path
     subset = table.take(pa.array(order))
     target = local_file(output, language, split)
     target.parent.mkdir(parents=True, exist_ok=True)
-    pq.write_table(subset, target)
+    pq.write_table(subset, target, row_group_size=ROW_GROUP_ROWS)
     log.info(
         "%s/%s: %d rows from %d of %d shards",
         config,

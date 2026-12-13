@@ -128,7 +128,9 @@ def load_kathbath(
     if max_samples is not None:
         # Shards are ordered by speaker, so sample after shuffling to spread speakers.
         if streaming:
-            ds = ds.shuffle(seed=seed, buffer_size=10_000).take(max_samples)
+            # An export is already shuffled, and its buffer holds whole clips in RAM.
+            buffer = 1_000 if local_dir is not None else 10_000
+            ds = ds.shuffle(seed=seed, buffer_size=buffer).take(max_samples)
         else:
             ds = ds.shuffle(seed=seed).select(range(min(max_samples, len(ds))))
     columns = list(ds.column_names or ds.features)
