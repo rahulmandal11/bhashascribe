@@ -144,6 +144,7 @@ def main() -> None:
     parser.add_argument("--max_steps", type=int)
     parser.add_argument("--output_dir", type=Path)
     parser.add_argument("--hub_repo", help="private HF repo for checkpoints and the best adapter")
+    parser.add_argument("--save_steps", type=int, help="checkpoint interval (default from config)")
     parser.add_argument("--resume_from_hub", action="store_true")
     parser.add_argument(
         "--resume", action="store_true", help="continue from the newest checkpoint in output_dir"
@@ -163,8 +164,13 @@ def main() -> None:
         overrides["output_dir"] = args.output_dir
     if args.max_steps:
         overrides["optim"] = {"max_steps": args.max_steps}
+    hub_overrides: dict[str, Any] = {}
     if args.hub_repo:
-        overrides["hub"] = {"repo_id": args.hub_repo}
+        hub_overrides["repo_id"] = args.hub_repo
+    if args.save_steps:
+        hub_overrides["save_every_steps"] = args.save_steps
+    if hub_overrides:
+        overrides["hub"] = hub_overrides
     kathbath_cfg = cfg.data.kathbath.model_dump()
     if args.kathbath_dir:
         kathbath_cfg["local_dir"] = args.kathbath_dir
