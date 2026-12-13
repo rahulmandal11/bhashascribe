@@ -44,5 +44,5 @@ strict = true
 mypy_path = "src"
 
 [[tool.mypy.overrides]]
-module = ["datasets", "datasets.*", "indicnlp.*", "peft", "peft.*", "pyarrow", "pyarrow.*", "soundfile", "soxr", "wandb", "wandb.*"]
+module = ["ctranslate2", "ctranslate2.*", "datasets", "datasets.*", "indicnlp.*", "peft", "peft.*", "pyarrow", "pyarrow.*", "soundfile", "soxr", "wandb", "wandb.*"]
 ignore_missing_imports = true
