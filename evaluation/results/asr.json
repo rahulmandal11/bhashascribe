@@ -1,0 +1,815 @@
+{
+  "meta": {
+    "generated_at": "2026-12-13T21:06:29+00:00",
+    "git_commit": "9d8c594",
+    "systems": {
+      "whisper-small": {
+        "model": "Systran/faster-whisper-small",
+        "max_samples": null,
+        "beam_size": 5
+      },
+      "whisper-large-v3": {
+        "model": "Systran/faster-whisper-large-v3",
+        "max_samples": 100,
+        "beam_size": 5
+      },
+      "bhashascribe": {
+        "model": "../data/models/bhashascribe-whisper-small/ct2",
+        "max_samples": null,
+        "beam_size": 5
+      }
+    },
+    "languages": [
+      "hi",
+      "bn",
+      "mr",
+      "gu",
+      "ta"
+    ],
+    "max_samples_per_set": 400,
+    "seed": 1234,
+    "normaliser": "References and hypotheses are scored after the same normalisation: Unicode NFC, zero-width characters removed, indic-nlp-library script normaliser, native digits mapped to ASCII, punctuation removed, Latin case-folded, whitespace collapsed. CER ignores spaces."
+  },
+  "test_sets": [
+    "fleurs_test",
+    "kathbath_clean",
+    "kathbath_noisy"
+  ],
+  "systems": {
+    "whisper-small": {
+      "fleurs_test": {
+        "languages": {
+          "hi": {
+            "n": 400,
+            "ref_words": 9853,
+            "wer": 0.5328,
+            "wer_ci": [
+              0.5182,
+              0.5487
+            ],
+            "cer": 0.2616,
+            "cer_ci": [
+              0.2452,
+              0.2792
+            ]
+          },
+          "bn": {
+            "n": 400,
+            "ref_words": 7751,
+            "wer": 1.1138,
+            "wer_ci": [
+              1.0979,
+              1.1295
+            ],
+            "cer": 1.0291,
+            "cer_ci": [
+              1.0216,
+              1.0376
+            ]
+          },
+          "mr": {
+            "n": 400,
+            "ref_words": 7681,
+            "wer": 1.0548,
+            "wer_ci": [
+              1.0337,
+              1.0769
+            ],
+            "cer": 0.4435,
+            "cer_ci": [
+              0.4199,
+              0.4691
+            ]
+          },
+          "gu": {
+            "n": 400,
+            "ref_words": 8363,
+            "wer": 1.103,
+            "wer_ci": [
+              1.0757,
+              1.1361
+            ],
+            "cer": 1.0277,
+            "cer_ci": [
+              1.0173,
+              1.0408
+            ]
+          },
+          "ta": {
+            "n": 400,
+            "ref_words": 6696,
+            "wer": 0.6934,
+            "wer_ci": [
+              0.668,
+              0.7176
+            ],
+            "cer": 0.2434,
+            "cer_ci": [
+              0.2223,
+              0.2647
+            ]
+          }
+        },
+        "macro_wer": 0.8996,
+        "macro_cer": 0.6011
+      },
+      "kathbath_clean": {
+        "languages": {
+          "hi": {
+            "n": 400,
+            "ref_words": 4690,
+            "wer": 0.5435,
+            "wer_ci": [
+              0.5195,
+              0.5662
+            ],
+            "cer": 0.2345,
+            "cer_ci": [
+              0.2179,
+              0.253
+            ]
+          },
+          "bn": {
+            "n": 400,
+            "ref_words": 4396,
+            "wer": 1.1415,
+            "wer_ci": [
+              1.1182,
+              1.1654
+            ],
+            "cer": 1.0444,
+            "cer_ci": [
+              1.0292,
+              1.061
+            ]
+          },
+          "mr": {
+            "n": 400,
+            "ref_words": 4593,
+            "wer": 1.0808,
+            "wer_ci": [
+              1.0445,
+              1.1325
+            ],
+            "cer": 0.4291,
+            "cer_ci": [
+              0.4003,
+              0.4612
+            ]
+          },
+          "gu": {
+            "n": 400,
+            "ref_words": 4611,
+            "wer": 1.1028,
+            "wer_ci": [
+              1.0858,
+              1.124
+            ],
+            "cer": 1.0542,
+            "cer_ci": [
+              1.0345,
+              1.0775
+            ]
+          },
+          "ta": {
+            "n": 400,
+            "ref_words": 4280,
+            "wer": 0.7325,
+            "wer_ci": [
+              0.7088,
+              0.7557
+            ],
+            "cer": 0.2022,
+            "cer_ci": [
+              0.1886,
+              0.218
+            ]
+          }
+        },
+        "macro_wer": 0.9202,
+        "macro_cer": 0.5929
+      },
+      "kathbath_noisy": {
+        "languages": {
+          "hi": {
+            "n": 400,
+            "ref_words": 4750,
+            "wer": 0.5705,
+            "wer_ci": [
+              0.5457,
+              0.5998
+            ],
+            "cer": 0.2838,
+            "cer_ci": [
+              0.2481,
+              0.3221
+            ]
+          },
+          "bn": {
+            "n": 400,
+            "ref_words": 4371,
+            "wer": 1.1313,
+            "wer_ci": [
+              1.108,
+              1.1616
+            ],
+            "cer": 1.041,
+            "cer_ci": [
+              1.0256,
+              1.0598
+            ]
+          },
+          "mr": {
+            "n": 400,
+            "ref_words": 4556,
+            "wer": 1.0827,
+            "wer_ci": [
+              1.0493,
+              1.124
+            ],
+            "cer": 0.439,
+            "cer_ci": [
+              0.4112,
+              0.4691
+            ]
+          },
+          "gu": {
+            "n": 400,
+            "ref_words": 4697,
+            "wer": 1.1086,
+            "wer_ci": [
+              1.0916,
+              1.1259
+            ],
+            "cer": 1.0465,
+            "cer_ci": [
+              1.0294,
+              1.0683
+            ]
+          },
+          "ta": {
+            "n": 400,
+            "ref_words": 4283,
+            "wer": 0.7376,
+            "wer_ci": [
+              0.712,
+              0.764
+            ],
+            "cer": 0.2118,
+            "cer_ci": [
+              0.1963,
+              0.23
+            ]
+          }
+        },
+        "macro_wer": 0.9261,
+        "macro_cer": 0.6044
+      }
+    },
+    "whisper-large-v3": {
+      "fleurs_test": {
+        "languages": {
+          "hi": {
+            "n": 100,
+            "ref_words": 2511,
+            "wer": 0.274,
+            "wer_ci": [
+              0.2489,
+              0.3037
+            ],
+            "cer": 0.1273,
+            "cer_ci": [
+              0.1028,
+              0.157
+            ]
+          },
+          "bn": {
+            "n": 100,
+            "ref_words": 1956,
+            "wer": 0.7612,
+            "wer_ci": [
+              0.736,
+              0.787
+            ],
+            "cer": 0.4051,
+            "cer_ci": [
+              0.3647,
+              0.4455
+            ]
+          },
+          "mr": {
+            "n": 100,
+            "ref_words": 1874,
+            "wer": 0.7492,
+            "wer_ci": [
+              0.71,
+              0.7886
+            ],
+            "cer": 0.2548,
+            "cer_ci": [
+              0.2284,
+              0.283
+            ]
+          },
+          "gu": {
+            "n": 100,
+            "ref_words": 2108,
+            "wer": 0.6798,
+            "wer_ci": [
+              0.6413,
+              0.7155
+            ],
+            "cer": 0.4282,
+            "cer_ci": [
+              0.3837,
+              0.4687
+            ]
+          },
+          "ta": {
+            "n": 100,
+            "ref_words": 1630,
+            "wer": 0.4589,
+            "wer_ci": [
+              0.4222,
+              0.503
+            ],
+            "cer": 0.1234,
+            "cer_ci": [
+              0.1037,
+              0.1497
+            ]
+          }
+        },
+        "macro_wer": 0.5846,
+        "macro_cer": 0.2678
+      },
+      "kathbath_clean": {
+        "languages": {
+          "hi": {
+            "n": 100,
+            "ref_words": 1194,
+            "wer": 0.2906,
+            "wer_ci": [
+              0.2527,
+              0.3282
+            ],
+            "cer": 0.1264,
+            "cer_ci": [
+              0.1024,
+              0.1531
+            ]
+          },
+          "bn": {
+            "n": 100,
+            "ref_words": 1100,
+            "wer": 0.7091,
+            "wer_ci": [
+              0.6735,
+              0.7456
+            ],
+            "cer": 0.2461,
+            "cer_ci": [
+              0.2259,
+              0.2683
+            ]
+          },
+          "mr": {
+            "n": 100,
+            "ref_words": 1168,
+            "wer": 0.8313,
+            "wer_ci": [
+              0.7906,
+              0.874
+            ],
+            "cer": 0.2562,
+            "cer_ci": [
+              0.2377,
+              0.276
+            ]
+          },
+          "gu": {
+            "n": 100,
+            "ref_words": 1135,
+            "wer": 0.4705,
+            "wer_ci": [
+              0.4293,
+              0.5116
+            ],
+            "cer": 0.1586,
+            "cer_ci": [
+              0.1402,
+              0.1786
+            ]
+          },
+          "ta": {
+            "n": 100,
+            "ref_words": 1071,
+            "wer": 0.5285,
+            "wer_ci": [
+              0.4877,
+              0.5719
+            ],
+            "cer": 0.107,
+            "cer_ci": [
+              0.095,
+              0.1208
+            ]
+          }
+        },
+        "macro_wer": 0.566,
+        "macro_cer": 0.1789
+      },
+      "kathbath_noisy": {
+        "languages": {
+          "hi": {
+            "n": 100,
+            "ref_words": 1166,
+            "wer": 0.2753,
+            "wer_ci": [
+              0.2383,
+              0.3123
+            ],
+            "cer": 0.1145,
+            "cer_ci": [
+              0.0987,
+              0.1306
+            ]
+          },
+          "bn": {
+            "n": 100,
+            "ref_words": 1092,
+            "wer": 0.7775,
+            "wer_ci": [
+              0.7418,
+              0.8135
+            ],
+            "cer": 0.2815,
+            "cer_ci": [
+              0.2584,
+              0.3047
+            ]
+          },
+          "mr": {
+            "n": 100,
+            "ref_words": 1129,
+            "wer": 0.8149,
+            "wer_ci": [
+              0.776,
+              0.8556
+            ],
+            "cer": 0.2342,
+            "cer_ci": [
+              0.2181,
+              0.2493
+            ]
+          },
+          "gu": {
+            "n": 100,
+            "ref_words": 1187,
+            "wer": 0.5687,
+            "wer_ci": [
+              0.5222,
+              0.6134
+            ],
+            "cer": 0.2071,
+            "cer_ci": [
+              0.1842,
+              0.2297
+            ]
+          },
+          "ta": {
+            "n": 100,
+            "ref_words": 1070,
+            "wer": 0.5299,
+            "wer_ci": [
+              0.4824,
+              0.5809
+            ],
+            "cer": 0.1222,
+            "cer_ci": [
+              0.1068,
+              0.139
+            ]
+          }
+        },
+        "macro_wer": 0.5933,
+        "macro_cer": 0.1919
+      }
+    },
+    "bhashascribe": {
+      "fleurs_test": {
+        "languages": {
+          "hi": {
+            "n": 400,
+            "ref_words": 9853,
+            "wer": 0.2268,
+            "wer_ci": [
+              0.2142,
+              0.2389
+            ],
+            "cer": 0.0956,
+            "cer_ci": [
+              0.0863,
+              0.1056
+            ]
+          },
+          "bn": {
+            "n": 400,
+            "ref_words": 7751,
+            "wer": 0.4645,
+            "wer_ci": [
+              0.4453,
+              0.4828
+            ],
+            "cer": 0.2703,
+            "cer_ci": [
+              0.2484,
+              0.2916
+            ]
+          },
+          "mr": {
+            "n": 400,
+            "ref_words": 7681,
+            "wer": 0.3467,
+            "wer_ci": [
+              0.3272,
+              0.3664
+            ],
+            "cer": 0.1144,
+            "cer_ci": [
+              0.1018,
+              0.129
+            ]
+          },
+          "gu": {
+            "n": 400,
+            "ref_words": 8363,
+            "wer": 0.5627,
+            "wer_ci": [
+              0.5431,
+              0.5804
+            ],
+            "cer": 0.3845,
+            "cer_ci": [
+              0.3629,
+              0.4044
+            ]
+          },
+          "ta": {
+            "n": 400,
+            "ref_words": 6696,
+            "wer": 0.3978,
+            "wer_ci": [
+              0.3765,
+              0.4201
+            ],
+            "cer": 0.1147,
+            "cer_ci": [
+              0.1008,
+              0.1311
+            ]
+          }
+        },
+        "macro_wer": 0.3997,
+        "macro_cer": 0.1959
+      },
+      "kathbath_clean": {
+        "languages": {
+          "hi": {
+            "n": 400,
+            "ref_words": 4690,
+            "wer": 0.2418,
+            "wer_ci": [
+              0.2234,
+              0.2597
+            ],
+            "cer": 0.0856,
+            "cer_ci": [
+              0.0777,
+              0.0935
+            ]
+          },
+          "bn": {
+            "n": 400,
+            "ref_words": 4396,
+            "wer": 0.3369,
+            "wer_ci": [
+              0.3188,
+              0.3542
+            ],
+            "cer": 0.0864,
+            "cer_ci": [
+              0.0806,
+              0.0928
+            ]
+          },
+          "mr": {
+            "n": 400,
+            "ref_words": 4593,
+            "wer": 0.3786,
+            "wer_ci": [
+              0.3551,
+              0.3991
+            ],
+            "cer": 0.1005,
+            "cer_ci": [
+              0.0921,
+              0.1084
+            ]
+          },
+          "gu": {
+            "n": 400,
+            "ref_words": 4611,
+            "wer": 0.3296,
+            "wer_ci": [
+              0.312,
+              0.3473
+            ],
+            "cer": 0.0984,
+            "cer_ci": [
+              0.0903,
+              0.1067
+            ]
+          },
+          "ta": {
+            "n": 400,
+            "ref_words": 4280,
+            "wer": 0.4072,
+            "wer_ci": [
+              0.3871,
+              0.4274
+            ],
+            "cer": 0.0822,
+            "cer_ci": [
+              0.0759,
+              0.0884
+            ]
+          }
+        },
+        "macro_wer": 0.3388,
+        "macro_cer": 0.0906
+      },
+      "kathbath_noisy": {
+        "languages": {
+          "hi": {
+            "n": 400,
+            "ref_words": 4750,
+            "wer": 0.2691,
+            "wer_ci": [
+              0.251,
+              0.2879
+            ],
+            "cer": 0.1017,
+            "cer_ci": [
+              0.0933,
+              0.1102
+            ]
+          },
+          "bn": {
+            "n": 400,
+            "ref_words": 4371,
+            "wer": 0.3795,
+            "wer_ci": [
+              0.3602,
+              0.3987
+            ],
+            "cer": 0.1031,
+            "cer_ci": [
+              0.0956,
+              0.1107
+            ]
+          },
+          "mr": {
+            "n": 400,
+            "ref_words": 4556,
+            "wer": 0.3971,
+            "wer_ci": [
+              0.3784,
+              0.415
+            ],
+            "cer": 0.1077,
+            "cer_ci": [
+              0.1006,
+              0.1142
+            ]
+          },
+          "gu": {
+            "n": 400,
+            "ref_words": 4697,
+            "wer": 0.3951,
+            "wer_ci": [
+              0.3758,
+              0.4148
+            ],
+            "cer": 0.1324,
+            "cer_ci": [
+              0.1233,
+              0.1414
+            ]
+          },
+          "ta": {
+            "n": 400,
+            "ref_words": 4283,
+            "wer": 0.4291,
+            "wer_ci": [
+              0.4054,
+              0.4525
+            ],
+            "cer": 0.0895,
+            "cer_ci": [
+              0.0834,
+              0.0963
+            ]
+          }
+        },
+        "macro_wer": 0.374,
+        "macro_cer": 0.1069
+      }
+    }
+  },
+  "comparisons": {
+    "baseline": "whisper-small",
+    "candidate": "bhashascribe",
+    "fleurs_test": {
+      "hi": {
+        "n_paired": 400,
+        "p_value": 0.0,
+        "significant": true
+      },
+      "bn": {
+        "n_paired": 400,
+        "p_value": 0.0,
+        "significant": true
+      },
+      "mr": {
+        "n_paired": 400,
+        "p_value": 0.0,
+        "significant": true
+      },
+      "gu": {
+        "n_paired": 400,
+        "p_value": 0.0,
+        "significant": true
+      },
+      "ta": {
+        "n_paired": 400,
+        "p_value": 0.0,
+        "significant": true
+      }
+    },
+    "kathbath_clean": {
+      "hi": {
+        "n_paired": 400,
+        "p_value": 0.0,
+        "significant": true
+      },
+      "bn": {
+        "n_paired": 400,
+        "p_value": 0.0,
+        "significant": true
+      },
+      "mr": {
+        "n_paired": 400,
+        "p_value": 0.0,
+        "significant": true
+      },
+      "gu": {
+        "n_paired": 400,
+        "p_value": 0.0,
+        "significant": true
+      },
+      "ta": {
+        "n_paired": 400,
+        "p_value": 0.0,
+        "significant": true
+      }
+    },
+    "kathbath_noisy": {
+      "hi": {
+        "n_paired": 400,
+        "p_value": 0.0,
+        "significant": true
+      },
+      "bn": {
+        "n_paired": 400,
+        "p_value": 0.0,
+        "significant": true
+      },
+      "mr": {
+        "n_paired": 400,
+        "p_value": 0.0,
+        "significant": true
+      },
+      "gu": {
+        "n_paired": 400,
+        "p_value": 0.0,
+        "significant": true
+      },
+      "ta": {
+        "n_paired": 400,
+        "p_value": 0.0,
+        "significant": true
+      }
+    }
+  }
+}

@@ -1,0 +1,1151 @@
+{
+  "meta": {
+    "generated_at": "2026-12-13T23:30:44+00:00",
+    "git_commit": "9d8c594",
+    "systems": {
+      "whisper-small": {
+        "model": "Systran/faster-whisper-small",
+        "max_samples": null,
+        "beam_size": 5
+      },
+      "whisper-large-v3": {
+        "model": "Systran/faster-whisper-large-v3",
+        "max_samples": 100,
+        "beam_size": 5
+      },
+      "bhashascribe": {
+        "model": "../data/models/bhashascribe-whisper-small/ct2",
+        "max_samples": null,
+        "beam_size": 5
+      }
+    },
+    "languages": [
+      "hi",
+      "bn",
+      "mr",
+      "gu",
+      "ta"
+    ],
+    "max_samples_per_set": 400,
+    "seed": 1234,
+    "normaliser": "References and hypotheses are scored after the same normalisation: Unicode NFC, zero-width characters removed, indic-nlp-library script normaliser, native digits mapped to ASCII, punctuation removed, Latin case-folded, whitespace collapsed. CER ignores spaces."
+  },
+  "systems": {
+    "whisper-small": {
+      "sets": {
+        "fleurs_test": {
+          "n": 2000,
+          "accuracy_open": 0.8355,
+          "accuracy_closed": 0.9045,
+          "per_language": {
+            "hi": {
+              "n": 400,
+              "accuracy_open": 0.885,
+              "accuracy_closed": 0.9925
+            },
+            "bn": {
+              "n": 400,
+              "accuracy_open": 0.9825,
+              "accuracy_closed": 0.9875
+            },
+            "mr": {
+              "n": 400,
+              "accuracy_open": 0.8375,
+              "accuracy_closed": 0.8775
+            },
+            "gu": {
+              "n": 400,
+              "accuracy_open": 0.55,
+              "accuracy_closed": 0.665
+            },
+            "ta": {
+              "n": 400,
+              "accuracy_open": 0.9225,
+              "accuracy_closed": 1.0
+            }
+          },
+          "confusion": {
+            "labels": [
+              "hi",
+              "bn",
+              "mr",
+              "gu",
+              "ta",
+              "other"
+            ],
+            "matrix": [
+              [
+                354,
+                0,
+                2,
+                0,
+                0,
+                44
+              ],
+              [
+                3,
+                393,
+                0,
+                1,
+                0,
+                3
+              ],
+              [
+                28,
+                6,
+                335,
+                2,
+                0,
+                29
+              ],
+              [
+                38,
+                11,
+                35,
+                220,
+                0,
+                96
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                369,
+                31
+              ]
+            ]
+          },
+          "hi_to_mr": 0.005,
+          "mr_to_hi": 0.07,
+          "short": {
+            "max_seconds": 3.0,
+            "n": 0,
+            "accuracy_open": 0.0,
+            "accuracy_closed": 0.0
+          }
+        },
+        "kathbath_clean": {
+          "n": 2000,
+          "accuracy_open": 0.818,
+          "accuracy_closed": 0.8665,
+          "per_language": {
+            "hi": {
+              "n": 400,
+              "accuracy_open": 0.9725,
+              "accuracy_closed": 0.9975
+            },
+            "bn": {
+              "n": 400,
+              "accuracy_open": 0.935,
+              "accuracy_closed": 0.955
+            },
+            "mr": {
+              "n": 400,
+              "accuracy_open": 0.7975,
+              "accuracy_closed": 0.87
+            },
+            "gu": {
+              "n": 400,
+              "accuracy_open": 0.4325,
+              "accuracy_closed": 0.5175
+            },
+            "ta": {
+              "n": 400,
+              "accuracy_open": 0.9525,
+              "accuracy_closed": 0.9925
+            }
+          },
+          "confusion": {
+            "labels": [
+              "hi",
+              "bn",
+              "mr",
+              "gu",
+              "ta",
+              "other"
+            ],
+            "matrix": [
+              [
+                389,
+                0,
+                0,
+                0,
+                0,
+                11
+              ],
+              [
+                13,
+                374,
+                1,
+                0,
+                0,
+                12
+              ],
+              [
+                38,
+                3,
+                319,
+                1,
+                0,
+                39
+              ],
+              [
+                80,
+                12,
+                34,
+                173,
+                4,
+                97
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                381,
+                19
+              ]
+            ]
+          },
+          "hi_to_mr": 0.0,
+          "mr_to_hi": 0.095,
+          "short": {
+            "max_seconds": 3.0,
+            "n": 2,
+            "accuracy_open": 1.0,
+            "accuracy_closed": 1.0
+          }
+        },
+        "kathbath_noisy": {
+          "n": 2000,
+          "accuracy_open": 0.793,
+          "accuracy_closed": 0.8505,
+          "per_language": {
+            "hi": {
+              "n": 400,
+              "accuracy_open": 0.965,
+              "accuracy_closed": 0.995
+            },
+            "bn": {
+              "n": 400,
+              "accuracy_open": 0.9275,
+              "accuracy_closed": 0.97
+            },
+            "mr": {
+              "n": 400,
+              "accuracy_open": 0.7875,
+              "accuracy_closed": 0.8275
+            },
+            "gu": {
+              "n": 400,
+              "accuracy_open": 0.3725,
+              "accuracy_closed": 0.4725
+            },
+            "ta": {
+              "n": 400,
+              "accuracy_open": 0.9125,
+              "accuracy_closed": 0.9875
+            }
+          },
+          "confusion": {
+            "labels": [
+              "hi",
+              "bn",
+              "mr",
+              "gu",
+              "ta",
+              "other"
+            ],
+            "matrix": [
+              [
+                386,
+                0,
+                0,
+                0,
+                1,
+                13
+              ],
+              [
+                7,
+                371,
+                2,
+                2,
+                0,
+                18
+              ],
+              [
+                51,
+                2,
+                315,
+                2,
+                0,
+                30
+              ],
+              [
+                102,
+                15,
+                34,
+                149,
+                0,
+                100
+              ],
+              [
+                0,
+                0,
+                2,
+                0,
+                365,
+                33
+              ]
+            ]
+          },
+          "hi_to_mr": 0.0,
+          "mr_to_hi": 0.1275,
+          "short": {
+            "max_seconds": 3.0,
+            "n": 6,
+            "accuracy_open": 0.8333,
+            "accuracy_closed": 1.0
+          }
+        }
+      },
+      "all": {
+        "n": 6000,
+        "accuracy_open": 0.8155,
+        "accuracy_closed": 0.8738,
+        "per_language": {
+          "hi": {
+            "n": 1200,
+            "accuracy_open": 0.9408,
+            "accuracy_closed": 0.995
+          },
+          "bn": {
+            "n": 1200,
+            "accuracy_open": 0.9483,
+            "accuracy_closed": 0.9708
+          },
+          "mr": {
+            "n": 1200,
+            "accuracy_open": 0.8075,
+            "accuracy_closed": 0.8583
+          },
+          "gu": {
+            "n": 1200,
+            "accuracy_open": 0.4517,
+            "accuracy_closed": 0.5517
+          },
+          "ta": {
+            "n": 1200,
+            "accuracy_open": 0.9292,
+            "accuracy_closed": 0.9933
+          }
+        },
+        "confusion": {
+          "labels": [
+            "hi",
+            "bn",
+            "mr",
+            "gu",
+            "ta",
+            "other"
+          ],
+          "matrix": [
+            [
+              1129,
+              0,
+              2,
+              0,
+              1,
+              68
+            ],
+            [
+              23,
+              1138,
+              3,
+              3,
+              0,
+              33
+            ],
+            [
+              117,
+              11,
+              969,
+              5,
+              0,
+              98
+            ],
+            [
+              220,
+              38,
+              103,
+              542,
+              4,
+              293
+            ],
+            [
+              0,
+              0,
+              2,
+              0,
+              1115,
+              83
+            ]
+          ]
+        },
+        "hi_to_mr": 0.0017,
+        "mr_to_hi": 0.0975,
+        "short": {
+          "max_seconds": 3.0,
+          "n": 8,
+          "accuracy_open": 0.875,
+          "accuracy_closed": 1.0
+        }
+      }
+    },
+    "whisper-large-v3": {
+      "sets": {
+        "fleurs_test": {
+          "n": 500,
+          "accuracy_open": 0.862,
+          "accuracy_closed": 0.924,
+          "per_language": {
+            "hi": {
+              "n": 100,
+              "accuracy_open": 0.83,
+              "accuracy_closed": 0.98
+            },
+            "bn": {
+              "n": 100,
+              "accuracy_open": 0.99,
+              "accuracy_closed": 0.99
+            },
+            "mr": {
+              "n": 100,
+              "accuracy_open": 0.72,
+              "accuracy_closed": 0.74
+            },
+            "gu": {
+              "n": 100,
+              "accuracy_open": 0.86,
+              "accuracy_closed": 0.91
+            },
+            "ta": {
+              "n": 100,
+              "accuracy_open": 0.91,
+              "accuracy_closed": 1.0
+            }
+          },
+          "confusion": {
+            "labels": [
+              "hi",
+              "bn",
+              "mr",
+              "gu",
+              "ta",
+              "other"
+            ],
+            "matrix": [
+              [
+                83,
+                0,
+                0,
+                0,
+                0,
+                17
+              ],
+              [
+                1,
+                99,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                20,
+                0,
+                72,
+                1,
+                0,
+                7
+              ],
+              [
+                6,
+                1,
+                0,
+                86,
+                0,
+                7
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                91,
+                9
+              ]
+            ]
+          },
+          "hi_to_mr": 0.0,
+          "mr_to_hi": 0.2,
+          "short": {
+            "max_seconds": 3.0,
+            "n": 0,
+            "accuracy_open": 0.0,
+            "accuracy_closed": 0.0
+          }
+        },
+        "kathbath_clean": {
+          "n": 500,
+          "accuracy_open": 0.794,
+          "accuracy_closed": 0.866,
+          "per_language": {
+            "hi": {
+              "n": 100,
+              "accuracy_open": 0.72,
+              "accuracy_closed": 0.99
+            },
+            "bn": {
+              "n": 100,
+              "accuracy_open": 0.99,
+              "accuracy_closed": 0.99
+            },
+            "mr": {
+              "n": 100,
+              "accuracy_open": 0.62,
+              "accuracy_closed": 0.63
+            },
+            "gu": {
+              "n": 100,
+              "accuracy_open": 0.67,
+              "accuracy_closed": 0.72
+            },
+            "ta": {
+              "n": 100,
+              "accuracy_open": 0.97,
+              "accuracy_closed": 1.0
+            }
+          },
+          "confusion": {
+            "labels": [
+              "hi",
+              "bn",
+              "mr",
+              "gu",
+              "ta",
+              "other"
+            ],
+            "matrix": [
+              [
+                72,
+                0,
+                0,
+                0,
+                0,
+                28
+              ],
+              [
+                0,
+                99,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                21,
+                5,
+                62,
+                6,
+                0,
+                6
+              ],
+              [
+                12,
+                11,
+                1,
+                67,
+                0,
+                9
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                97,
+                3
+              ]
+            ]
+          },
+          "hi_to_mr": 0.0,
+          "mr_to_hi": 0.21,
+          "short": {
+            "max_seconds": 3.0,
+            "n": 1,
+            "accuracy_open": 1.0,
+            "accuracy_closed": 1.0
+          }
+        },
+        "kathbath_noisy": {
+          "n": 500,
+          "accuracy_open": 0.814,
+          "accuracy_closed": 0.872,
+          "per_language": {
+            "hi": {
+              "n": 100,
+              "accuracy_open": 0.87,
+              "accuracy_closed": 1.0
+            },
+            "bn": {
+              "n": 100,
+              "accuracy_open": 0.98,
+              "accuracy_closed": 1.0
+            },
+            "mr": {
+              "n": 100,
+              "accuracy_open": 0.72,
+              "accuracy_closed": 0.75
+            },
+            "gu": {
+              "n": 100,
+              "accuracy_open": 0.53,
+              "accuracy_closed": 0.61
+            },
+            "ta": {
+              "n": 100,
+              "accuracy_open": 0.97,
+              "accuracy_closed": 1.0
+            }
+          },
+          "confusion": {
+            "labels": [
+              "hi",
+              "bn",
+              "mr",
+              "gu",
+              "ta",
+              "other"
+            ],
+            "matrix": [
+              [
+                87,
+                0,
+                0,
+                0,
+                0,
+                13
+              ],
+              [
+                0,
+                98,
+                0,
+                0,
+                0,
+                2
+              ],
+              [
+                9,
+                6,
+                72,
+                6,
+                0,
+                7
+              ],
+              [
+                14,
+                8,
+                3,
+                53,
+                0,
+                22
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                97,
+                3
+              ]
+            ]
+          },
+          "hi_to_mr": 0.0,
+          "mr_to_hi": 0.09,
+          "short": {
+            "max_seconds": 3.0,
+            "n": 1,
+            "accuracy_open": 0.0,
+            "accuracy_closed": 1.0
+          }
+        }
+      },
+      "all": {
+        "n": 1500,
+        "accuracy_open": 0.8233,
+        "accuracy_closed": 0.8873,
+        "per_language": {
+          "hi": {
+            "n": 300,
+            "accuracy_open": 0.8067,
+            "accuracy_closed": 0.99
+          },
+          "bn": {
+            "n": 300,
+            "accuracy_open": 0.9867,
+            "accuracy_closed": 0.9933
+          },
+          "mr": {
+            "n": 300,
+            "accuracy_open": 0.6867,
+            "accuracy_closed": 0.7067
+          },
+          "gu": {
+            "n": 300,
+            "accuracy_open": 0.6867,
+            "accuracy_closed": 0.7467
+          },
+          "ta": {
+            "n": 300,
+            "accuracy_open": 0.95,
+            "accuracy_closed": 1.0
+          }
+        },
+        "confusion": {
+          "labels": [
+            "hi",
+            "bn",
+            "mr",
+            "gu",
+            "ta",
+            "other"
+          ],
+          "matrix": [
+            [
+              242,
+              0,
+              0,
+              0,
+              0,
+              58
+            ],
+            [
+              1,
+              296,
+              0,
+              1,
+              0,
+              2
+            ],
+            [
+              50,
+              11,
+              206,
+              13,
+              0,
+              20
+            ],
+            [
+              32,
+              20,
+              4,
+              206,
+              0,
+              38
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              285,
+              15
+            ]
+          ]
+        },
+        "hi_to_mr": 0.0,
+        "mr_to_hi": 0.1667,
+        "short": {
+          "max_seconds": 3.0,
+          "n": 2,
+          "accuracy_open": 0.5,
+          "accuracy_closed": 1.0
+        }
+      }
+    },
+    "bhashascribe": {
+      "sets": {
+        "fleurs_test": {
+          "n": 2000,
+          "accuracy_open": 0.9965,
+          "accuracy_closed": 0.9965,
+          "per_language": {
+            "hi": {
+              "n": 400,
+              "accuracy_open": 0.9875,
+              "accuracy_closed": 0.9875
+            },
+            "bn": {
+              "n": 400,
+              "accuracy_open": 1.0,
+              "accuracy_closed": 1.0
+            },
+            "mr": {
+              "n": 400,
+              "accuracy_open": 0.9975,
+              "accuracy_closed": 0.9975
+            },
+            "gu": {
+              "n": 400,
+              "accuracy_open": 0.9975,
+              "accuracy_closed": 0.9975
+            },
+            "ta": {
+              "n": 400,
+              "accuracy_open": 1.0,
+              "accuracy_closed": 1.0
+            }
+          },
+          "confusion": {
+            "labels": [
+              "hi",
+              "bn",
+              "mr",
+              "gu",
+              "ta",
+              "other"
+            ],
+            "matrix": [
+              [
+                395,
+                1,
+                2,
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                400,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                399,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                399,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                400,
+                0
+              ]
+            ]
+          },
+          "hi_to_mr": 0.005,
+          "mr_to_hi": 0.0,
+          "short": {
+            "max_seconds": 3.0,
+            "n": 0,
+            "accuracy_open": 0.0,
+            "accuracy_closed": 0.0
+          }
+        },
+        "kathbath_clean": {
+          "n": 2000,
+          "accuracy_open": 0.9925,
+          "accuracy_closed": 0.9925,
+          "per_language": {
+            "hi": {
+              "n": 400,
+              "accuracy_open": 0.99,
+              "accuracy_closed": 0.99
+            },
+            "bn": {
+              "n": 400,
+              "accuracy_open": 0.9975,
+              "accuracy_closed": 0.9975
+            },
+            "mr": {
+              "n": 400,
+              "accuracy_open": 1.0,
+              "accuracy_closed": 1.0
+            },
+            "gu": {
+              "n": 400,
+              "accuracy_open": 0.9775,
+              "accuracy_closed": 0.9775
+            },
+            "ta": {
+              "n": 400,
+              "accuracy_open": 0.9975,
+              "accuracy_closed": 0.9975
+            }
+          },
+          "confusion": {
+            "labels": [
+              "hi",
+              "bn",
+              "mr",
+              "gu",
+              "ta",
+              "other"
+            ],
+            "matrix": [
+              [
+                396,
+                0,
+                3,
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                399,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                400,
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                6,
+                391,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                399,
+                0
+              ]
+            ]
+          },
+          "hi_to_mr": 0.0075,
+          "mr_to_hi": 0.0,
+          "short": {
+            "max_seconds": 3.0,
+            "n": 2,
+            "accuracy_open": 1.0,
+            "accuracy_closed": 1.0
+          }
+        },
+        "kathbath_noisy": {
+          "n": 2000,
+          "accuracy_open": 0.9895,
+          "accuracy_closed": 0.9895,
+          "per_language": {
+            "hi": {
+              "n": 400,
+              "accuracy_open": 0.9975,
+              "accuracy_closed": 0.9975
+            },
+            "bn": {
+              "n": 400,
+              "accuracy_open": 1.0,
+              "accuracy_closed": 1.0
+            },
+            "mr": {
+              "n": 400,
+              "accuracy_open": 0.9925,
+              "accuracy_closed": 0.9925
+            },
+            "gu": {
+              "n": 400,
+              "accuracy_open": 0.9575,
+              "accuracy_closed": 0.9575
+            },
+            "ta": {
+              "n": 400,
+              "accuracy_open": 1.0,
+              "accuracy_closed": 1.0
+            }
+          },
+          "confusion": {
+            "labels": [
+              "hi",
+              "bn",
+              "mr",
+              "gu",
+              "ta",
+              "other"
+            ],
+            "matrix": [
+              [
+                399,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                400,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                397,
+                2,
+                0,
+                0
+              ],
+              [
+                3,
+                0,
+                13,
+                383,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                400,
+                0
+              ]
+            ]
+          },
+          "hi_to_mr": 0.0025,
+          "mr_to_hi": 0.0025,
+          "short": {
+            "max_seconds": 3.0,
+            "n": 6,
+            "accuracy_open": 1.0,
+            "accuracy_closed": 1.0
+          }
+        }
+      },
+      "all": {
+        "n": 6000,
+        "accuracy_open": 0.9928,
+        "accuracy_closed": 0.9928,
+        "per_language": {
+          "hi": {
+            "n": 1200,
+            "accuracy_open": 0.9917,
+            "accuracy_closed": 0.9917
+          },
+          "bn": {
+            "n": 1200,
+            "accuracy_open": 0.9992,
+            "accuracy_closed": 0.9992
+          },
+          "mr": {
+            "n": 1200,
+            "accuracy_open": 0.9967,
+            "accuracy_closed": 0.9967
+          },
+          "gu": {
+            "n": 1200,
+            "accuracy_open": 0.9775,
+            "accuracy_closed": 0.9775
+          },
+          "ta": {
+            "n": 1200,
+            "accuracy_open": 0.9992,
+            "accuracy_closed": 0.9992
+          }
+        },
+        "confusion": {
+          "labels": [
+            "hi",
+            "bn",
+            "mr",
+            "gu",
+            "ta",
+            "other"
+          ],
+          "matrix": [
+            [
+              1190,
+              1,
+              6,
+              3,
+              0,
+              0
+            ],
+            [
+              1,
+              1199,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1196,
+              2,
+              0,
+              0
+            ],
+            [
+              6,
+              0,
+              19,
+              1173,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              1199,
+              0
+            ]
+          ]
+        },
+        "hi_to_mr": 0.005,
+        "mr_to_hi": 0.0008,
+        "short": {
+          "max_seconds": 3.0,
+          "n": 8,
+          "accuracy_open": 1.0,
+          "accuracy_closed": 1.0
+        }
+      }
+    }
+  }
+}

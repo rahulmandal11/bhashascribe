@@ -1,0 +1,130 @@
+{
+  "meta": {
+    "generated_at": "2026-12-13T23:42:59+00:00",
+    "git_commit": "9d8c594",
+    "systems": {
+      "whisper-small": {
+        "model": "Systran/faster-whisper-small",
+        "max_samples": null,
+        "beam_size": 5
+      },
+      "whisper-large-v3": {
+        "model": "Systran/faster-whisper-large-v3",
+        "max_samples": 100,
+        "beam_size": 5
+      },
+      "bhashascribe": {
+        "model": "../data/models/bhashascribe-whisper-small/ct2",
+        "max_samples": null,
+        "beam_size": 5
+      }
+    },
+    "languages": [
+      "hi",
+      "bn",
+      "mr",
+      "gu",
+      "ta"
+    ],
+    "max_samples_per_set": 400,
+    "seed": 1234,
+    "normaliser": "References and hypotheses are scored after the same normalisation: Unicode NFC, zero-width characters removed, indic-nlp-library script normaliser, native digits mapped to ASCII, punctuation removed, Latin case-folded, whitespace collapsed. CER ignores spaces."
+  },
+  "test_set": "fleurs_test",
+  "metric_notes": "sacrebleu corpus BLEU (13a tokenisation, cased) and chrF2",
+  "systems": {
+    "whisper-small": {
+      "languages": {
+        "hi": {
+          "n": 400,
+          "bleu": 11.69,
+          "chrf": 37.93
+        },
+        "bn": {
+          "n": 400,
+          "bleu": 3.63,
+          "chrf": 24.72
+        },
+        "mr": {
+          "n": 400,
+          "bleu": 4.06,
+          "chrf": 24.73
+        },
+        "gu": {
+          "n": 400,
+          "bleu": 4.16,
+          "chrf": 27.71
+        },
+        "ta": {
+          "n": 400,
+          "bleu": 2.77,
+          "chrf": 20.72
+        }
+      },
+      "macro_bleu": 5.26,
+      "macro_chrf": 27.16
+    },
+    "whisper-large-v3": {
+      "languages": {
+        "hi": {
+          "n": 100,
+          "bleu": 17.79,
+          "chrf": 47.0
+        },
+        "bn": {
+          "n": 100,
+          "bleu": 12.18,
+          "chrf": 37.73
+        },
+        "mr": {
+          "n": 100,
+          "bleu": 11.85,
+          "chrf": 37.04
+        },
+        "gu": {
+          "n": 100,
+          "bleu": 15.02,
+          "chrf": 42.9
+        },
+        "ta": {
+          "n": 100,
+          "bleu": 7.85,
+          "chrf": 30.74
+        }
+      },
+      "macro_bleu": 12.94,
+      "macro_chrf": 39.08
+    },
+    "bhashascribe": {
+      "languages": {
+        "hi": {
+          "n": 400,
+          "bleu": 8.97,
+          "chrf": 35.19
+        },
+        "bn": {
+          "n": 400,
+          "bleu": 3.44,
+          "chrf": 26.14
+        },
+        "mr": {
+          "n": 400,
+          "bleu": 5.0,
+          "chrf": 27.79
+        },
+        "gu": {
+          "n": 400,
+          "bleu": 4.98,
+          "chrf": 30.59
+        },
+        "ta": {
+          "n": 400,
+          "bleu": 3.02,
+          "chrf": 24.31
+        }
+      },
+      "macro_bleu": 5.08,
+      "macro_chrf": 28.8
+    }
+  }
+}
