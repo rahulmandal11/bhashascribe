@@ -159,3 +159,11 @@ def test_error_analysis_shows_the_baseline_beside_the_candidate(tmp_path: Path) 
     report = (ctx.results_dir / "error_analysis.md").read_text(encoding="utf-8")
     assert "  base: मेरा राम" in report
     assert "  ours: मेरा नाम है" in report
+
+
+def test_model_size_of_a_local_export(tmp_path: Path) -> None:
+    from bhashascribe_eval.latency_eval import model_size_mb
+
+    (tmp_path / "model.bin").write_bytes(b"\0" * 2**20)
+    (tmp_path / "config.json").write_bytes(b"\0" * 2**19)
+    assert model_size_mb(str(tmp_path)) == 1.5

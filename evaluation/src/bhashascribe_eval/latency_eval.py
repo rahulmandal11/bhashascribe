@@ -60,7 +60,8 @@ def build_clip(ctx: EvalContext, seconds: float) -> npt.NDArray[np.float32]:
 def model_size_mb(model_id: str) -> float | None:
     from faster_whisper.utils import download_model
 
-    path = Path(download_model(model_id))
+    # A local export is used in place; anything else is a Hub repo id.
+    path = Path(model_id) if Path(model_id).is_dir() else Path(download_model(model_id))
     files = [p for p in path.rglob("*") if p.is_file()]
     return round(sum(p.stat().st_size for p in files) / 2**20, 1) if files else None
 
