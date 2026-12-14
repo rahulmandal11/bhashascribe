@@ -1,0 +1,12 @@
+# The web app builds from frontend/ and reads evaluation/results at build time;
+# upload nothing else.
+/*
+!/frontend
+!/evaluation
+/evaluation/*
+!/evaluation/results
+/evaluation/results/predictions
+/frontend/node_modules
+/frontend/.next
+/frontend/.env*
+!/frontend/.env.example
