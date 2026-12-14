@@ -10,5 +10,6 @@ router = APIRouter(tags=["system"])
 async def health(request: Request) -> HealthResponse:
     return HealthResponse(
         version=__version__,
-        model_loaded=getattr(request.app.state, "model", None) is not None,
+        model_loaded=getattr(request.app.state, "transcriber", None) is not None,
+        model_version=request.app.state.settings.model_version,
     )

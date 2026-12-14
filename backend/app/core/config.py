@@ -1,4 +1,5 @@
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -12,9 +13,32 @@ class Settings(BaseSettings):
     )
 
     app_name: str = "BhashaScribe"
-    model_id: str = "openai/whisper-small"
+    # CTranslate2 export on the Hub (or a local directory); loaded once at startup.
+    model_id: str = "rahulmandal11/bhashascribe-whisper-small-ct2"
+    model_version: str = "bhashascribe-whisper-small-v1"
+    load_model: bool = True
+    device: str = "cpu"
+    compute_type: str = "int8"
+    cpu_threads: int = 0
+    beam_size: int = 5
+    # Transcriptions decoded at once; more only oversubscribes a small CPU.
+    max_concurrent_jobs: int = 1
+
+    max_duration_sec: float = 300.0
+    max_audio_mb: float = 25.0
+    max_video_mb: float = 100.0
+
     cors_origins: list[str] = ["http://localhost:3000"]
+    transcribe_rate_limit: str = "10/minute"
+    feedback_rate_limit: str = "20/minute"
     log_level: str = "INFO"
+    log_json: bool = True
+
+    benchmarks_dir: Path = Path("../evaluation/results")
+    feedback_dir: Path = Path("feedback")
+    # Private HF dataset that feedback JSONL is synced to; unset keeps it local only.
+    feedback_repo: str | None = None
+    feedback_sync_minutes: float = 10.0
 
 
 @lru_cache
