@@ -1,0 +1,5 @@
+.next
+node_modules
+public/worklets
+package-lock.json
+next-env.d.ts
