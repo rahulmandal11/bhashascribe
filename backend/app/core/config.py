@@ -24,6 +24,16 @@ class Settings(BaseSettings):
     # Transcriptions decoded at once; more only oversubscribes a small CPU.
     max_concurrent_jobs: int = 1
 
+    # Live sessions each keep a core busy re-decoding; two fit the free 2-vCPU Space.
+    max_live_sessions: int = 2
+    live_max_session_sec: float = 300.0
+    live_idle_timeout_sec: float = 30.0
+    live_decode_interval_sec: float = 1.0
+    live_endpoint_silence_sec: float = 0.7
+    live_max_utterance_sec: float = 12.0
+    # 5 is worth it on a GPU; on a small CPU it triples the wait for each final.
+    live_final_beam_size: int = 1
+
     max_duration_sec: float = 300.0
     max_audio_mb: float = 25.0
     max_video_mb: float = 100.0

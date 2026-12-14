@@ -15,6 +15,8 @@ from app.core.logging import configure_logging, request_context
 from app.core.rate_limit import limiter
 from app.services.feedback import FeedbackStore
 from app.services.inference import WhisperTranscriber
+from app.streaming.manager import SessionManager
+from app.streaming.vad import SileroScorer
 
 log = structlog.get_logger("app")
 
@@ -23,6 +25,7 @@ log = structlog.get_logger("app")
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     settings: Settings = app.state.settings
     app.state.jobs = asyncio.Semaphore(settings.max_concurrent_jobs)
+    app.state.live_sessions = SessionManager(settings.max_live_sessions)
     app.state.benchmarks = None
     app.state.feedback = FeedbackStore(
         settings.feedback_dir,
@@ -40,6 +43,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
             cpu_threads=settings.cpu_threads,
             beam_size=settings.beam_size,
         )
+        # Load the VAD now rather than on the first live session.
+        await run_in_threadpool(SileroScorer)
         log.info("model loaded")
     try:
         yield
@@ -53,6 +58,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(title=settings.app_name, version=__version__, lifespan=lifespan)
     app.state.settings = settings
     app.state.limiter = limiter
+    app.state.frame_scorer = SileroScorer
     install_error_handlers(app)
     app.middleware("http")(request_context)
     app.add_middleware(

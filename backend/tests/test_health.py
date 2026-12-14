@@ -10,6 +10,8 @@ def test_health_reports_model_status(client: TestClient) -> None:
         "version": __version__,
         "model_loaded": True,
         "model_version": "bhashascribe-whisper-small-v1",
+        "live_sessions": 0,
+        "live_sessions_limit": 2,
     }
 
 
