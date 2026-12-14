@@ -176,3 +176,28 @@ def test_generation_limit_undoes_ctranslate2_halving() -> None:
     for new, prompt in ((444, 4), (100, 4), (50, 300), (0, 10)):
         limit = generation_limit(new, prompt)
         assert min(limit // 2, limit - prompt) == new
+
+
+def test_group_speech_joins_spans_into_bounded_clips() -> None:
+    from app.services.inference import group_speech
+
+    spans = [(0.0, 5.0), (6.0, 12.0), (20.0, 26.0), (27.0, 31.0)]
+    assert group_speech(spans, max_sec=15.0) == [(0.0, 12.0), (20.0, 31.0)]
+    # A span longer than a clip is split rather than overflowing the window.
+    assert group_speech([(1.0, 40.0)], max_sec=15.0) == [(1.0, 16.0), (16.0, 31.0), (31.0, 40.0)]
+    assert group_speech([]) == []
+
+
+def test_compression_ratio_tells_indic_sentences_from_loops() -> None:
+    from app.services.inference import _MAX_COMPRESSION_RATIO, compression_ratio
+
+    # A FLEURS Tamil sentence that zlib squeezes past 2.4 when measured in UTF-8.
+    sentence = (
+        "இந்த பந்தயத்தில் எனக்கு ஒரு பாதை இருக்கிறதா என்பதை இது தீர்மானிக்கும் என்று "
+        "கூறினார், ஆனால் பின்பு அவர் பந்தயத்திலேயே இருந்து, தென் கரோலினா முதன்மைப் "
+        "போட்டியில் போட்டியிடுவார் என்று தெரிவித்தார்."
+    )
+    assert compression_ratio(sentence) < _MAX_COMPRESSION_RATIO
+    loop = " ".join(["என்று கூறினார்"] * 12)
+    assert compression_ratio(loop) > _MAX_COMPRESSION_RATIO
+    assert compression_ratio("") == 0.0
