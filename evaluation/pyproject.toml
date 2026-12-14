@@ -6,6 +6,7 @@ requires-python = ">=3.11,<3.12"
 dependencies = [
     "bhashascribe-train",
     "faster-whisper>=1.2.1",
+    "httpx>=0.28",
     "jiwer>=4.0.0",
     "matplotlib>=3.11.2",
     "nvidia-cublas-cu12==12.9.2.10 ; sys_platform == 'win32'",
@@ -13,9 +14,12 @@ dependencies = [
     "psutil>=7.2.2",
     "pydantic>=2.14.4",
     "pyyaml>=6.0.4",
+    "rapidfuzz>=3.9",
     "sacrebleu>=2.6.0",
     "scikit-learn>=1.9.1",
+    "soundfile>=0.12",
     "tqdm>=4.70.1",
+    "websockets>=15",
 ]
 
 [build-system]

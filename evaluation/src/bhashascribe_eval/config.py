@@ -36,6 +36,19 @@ class LatencyConfig(_Strict):
     repeats: int = Field(default=3, gt=0)
 
 
+class StreamingConfig(_Strict):
+    url: str = "ws://127.0.0.1:7860/api/v1/stream"
+    clips_per_language: int = Field(default=10, gt=0)
+    chunk_ms: int = Field(default=250, gt=0)
+    tail_sec: float = 1.5
+    # Real-time pace for latency numbers; faster than real time only checks accuracy.
+    realtime: bool = True
+    capacity_levels: tuple[int, ...] = (1, 2, 3)
+    capacity_clips: int = Field(default=1, gt=0)
+    latency_budget_sec: float = 3.0
+    server_note: str = ""
+
+
 class EvalConfig(_Strict):
     data_root: Path = Path("../data")
     cache_dir: Path = Path("../data/eval_cache")
@@ -57,6 +70,7 @@ class EvalConfig(_Strict):
     translation: SuiteLimits = SuiteLimits()
     noise: NoiseConfig = NoiseConfig()
     latency: LatencyConfig = LatencyConfig()
+    streaming: StreamingConfig = StreamingConfig()
 
     def limit(self, suite_limit: int | None, system: str) -> int | None:
         caps = [

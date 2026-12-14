@@ -17,6 +17,7 @@ from bhashascribe_eval import (
     lid_eval,
     noise_robustness,
     plots,
+    streaming_eval,
     translation_eval,
 )
 from bhashascribe_eval.config import EvalConfig, load_config
@@ -36,7 +37,10 @@ SUITES: dict[str, tuple[str, Suite]] = {
     "latency": ("latency.json", latency_eval.run),
     "fairness": ("fairness.json", fairness.run),
     "errors": ("errors.json", error_analysis.run),
+    "streaming": ("streaming.json", streaming_eval.run),
 }
+# Run only when asked for: it drives a backend that must already be running.
+NEEDS_SERVER = {"streaming"}
 
 
 def prepare(cfg: EvalConfig) -> None:
@@ -64,7 +68,13 @@ def render_plots(ctx: EvalContext) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--config", type=Path, default=Path("configs/eval.yaml"))
-    parser.add_argument("--suites", nargs="+", choices=list(SUITES), default=list(SUITES))
+    parser.add_argument(
+        "--suites",
+        nargs="+",
+        choices=list(SUITES),
+        default=[s for s in SUITES if s not in NEEDS_SERVER],
+        help="default: all except streaming, which needs the backend running",
+    )
     parser.add_argument("--systems", nargs="+", help="subset of configured systems")
     parser.add_argument("--max-samples", type=int, help="override max_samples_per_set (smoke)")
     parser.add_argument("--no-prepare", action="store_true", help="skip test-set downloads")

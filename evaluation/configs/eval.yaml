@@ -37,3 +37,14 @@ eval:
     systems: [whisper-small, bhashascribe]
     clip_seconds: 30
     repeats: 3
+  streaming:
+    # The backend must be running; see bhashascribe_eval/streaming_eval.py.
+    url: ws://127.0.0.1:7860/api/v1/stream
+    clips_per_language: 10
+    capacity_levels: [1, 2, 3]
+    capacity_clips: 1
+    latency_budget_sec: 3.0
+    server_note: >-
+      Laptop CPU (Intel i5-12450HX) with the model limited to 2 threads,
+      approximating the free 2-vCPU Hugging Face Space; default live settings
+      (greedy finals, 0.7 s endpoint pause, 12 s utterance cap).
