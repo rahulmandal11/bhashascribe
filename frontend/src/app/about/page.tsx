@@ -60,7 +60,7 @@ const EN: Copy = {
         <>
           <p>
             On the FLEURS test set the average word error rate is 40%, against 90% for Whisper small
-            and 58% for Whisper large-v3, a model ten times larger. Live mode is about five points
+            and 58% for Whisper large-v3, a model ten times larger. Live mode is about six points
             less accurate than file mode. See{" "}
             <Link href="/benchmarks" className={external}>
               Benchmarks
@@ -181,7 +181,7 @@ const HI: Copy = {
       body: (
         <p>
           FLEURS टेस्ट सेट पर औसत शब्द त्रुटि दर 40% है, जबकि Whisper small की 90% और दस गुना बड़े Whisper
-          large-v3 की 58% है। लाइव मोड फ़ाइल मोड से लगभग पाँच अंक कम सटीक है। सभी आँकड़े और उन्हें मापने का तरीका{" "}
+          large-v3 की 58% है। लाइव मोड फ़ाइल मोड से लगभग छह अंक कम सटीक है। सभी आँकड़े और उन्हें मापने का तरीका{" "}
           <Link href="/benchmarks" className={external}>
             बेंचमार्क
           </Link>{" "}
