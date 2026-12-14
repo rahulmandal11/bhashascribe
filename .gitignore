@@ -57,3 +57,6 @@ Thumbs.db
 evaluation/results-smoke/
 evaluation/results/predictions/
 backend/feedback/
+
+# Sample clips shown on the File page (FLEURS test, CC BY 4.0)
+!frontend/public/samples/*.mp3
