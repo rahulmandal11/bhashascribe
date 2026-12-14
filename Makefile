@@ -35,7 +35,7 @@ format:
 typecheck:
 	cd training && uv run mypy src tests
 	cd evaluation && uv run mypy src tests
-	cd backend && uv run mypy app tests
+	cd backend && uv run mypy app tests scripts
 
 test:
 	cd training && uv run pytest
