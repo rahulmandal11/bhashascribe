@@ -1,0 +1,15 @@
+# Build context is the repository root; send only what the images copy.
+.git
+data
+training
+notebooks
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+**/node_modules
+**/.next
+**/.env
+**/.env.*
+!**/.env.example
+evaluation/results/predictions

@@ -1,0 +1,22 @@
+# Backend and web app together: docker compose up --build
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "7860:7860"
+    environment:
+      BHASHASCRIBE_CORS_ORIGINS: '["http://localhost:3000"]'
+      BHASHASCRIBE_LOG_JSON: "false"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:7860
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend

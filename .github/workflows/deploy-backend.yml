@@ -1,0 +1,41 @@
+name: Deploy backend
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - backend/**
+      - evaluation/results/*.json
+      - .github/workflows/deploy-backend.yml
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-backend
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  space:
+    name: Hugging Face Space
+    runs-on: ubuntu-latest
+    # Set the HF_SPACE repository variable (e.g. user/bhashascribe-api) to enable.
+    if: vars.HF_SPACE != ''
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+
+      - name: Install
+        working-directory: backend
+        run: uv sync --locked
+
+      - name: Upload to the Space
+        working-directory: backend
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: uv run python scripts/deploy_space.py --space "${{ vars.HF_SPACE }}" --message "Deploy ${GITHUB_SHA::7}"
