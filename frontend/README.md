@@ -14,10 +14,10 @@ npm run dev        # http://localhost:3000
 
 Copy `.env.example` to `.env.local` to point the app at another API.
 
-| Variable | Default | Purpose |
-|---|---|---|
-| `NEXT_PUBLIC_API_URL` | `http://localhost:7860` | Base URL of the BhashaScribe API |
-| `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` | Public URL, used for metadata |
+| Variable               | Default                 | Purpose                          |
+| ---------------------- | ----------------------- | -------------------------------- |
+| `NEXT_PUBLIC_API_URL`  | `http://localhost:7860` | Base URL of the BhashaScribe API |
+| `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` | Public URL, used for metadata    |
 
 ## Checks
 
