@@ -158,3 +158,21 @@ def test_split_by_words_caps_segment_length() -> None:
 def test_split_by_words_keeps_segments_without_words() -> None:
     segment = DecodedSegment(0.0, 2.0, "text")
     assert split_by_words(segment) == [segment]
+
+
+def test_trim_repetition_cuts_a_decoding_loop() -> None:
+    from app.services.inference import trim_repetition
+
+    looped = ["उसके", "रास्ते", "और", "अणि", "और", "अणि", "और", "अणि", "और"]
+    assert trim_repetition(looped) == ["उसके", "रास्ते"]
+    assert trim_repetition(["एक", "एक", "एक"]) == []
+    clean = ["राम", "ने", "राम", "को", "देखा"]
+    assert trim_repetition(clean) == clean
+
+
+def test_generation_limit_undoes_ctranslate2_halving() -> None:
+    from app.services.inference import generation_limit
+
+    for new, prompt in ((444, 4), (100, 4), (50, 300), (0, 10)):
+        limit = generation_limit(new, prompt)
+        assert min(limit // 2, limit - prompt) == new
