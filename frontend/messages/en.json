@@ -1,0 +1,267 @@
+{
+  "meta": {
+    "title": "BhashaScribe",
+    "description": "Live and file transcription for Hindi, Bengali, Marathi, Gujarati and Tamil, with English translation."
+  },
+  "nav": {
+    "live": "Live",
+    "file": "File",
+    "history": "History",
+    "benchmarks": "Benchmarks",
+    "about": "About",
+    "menu": "Menu",
+    "skip": "Skip to content"
+  },
+  "header": {
+    "interfaceLanguage": "Interface language",
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "server": {
+    "online": "Server online",
+    "waking": "Server starting",
+    "offline": "Server unreachable",
+    "checking": "Checking server",
+    "busy": "Live slots full",
+    "wakingDetail": "The free server sleeps when idle. Starting it takes about 30–60 seconds.",
+    "offlineDetail": "Could not reach the server. Check your connection and try again."
+  },
+  "languages": {
+    "auto": "Auto-detect",
+    "hi": "Hindi",
+    "bn": "Bengali",
+    "mr": "Marathi",
+    "gu": "Gujarati",
+    "ta": "Tamil",
+    "en": "English"
+  },
+  "live": {
+    "title": "Live transcription",
+    "subtitle": "Speak in Hindi, Bengali, Marathi, Gujarati or Tamil and the text appears as you talk.",
+    "spokenLanguage": "Spoken language",
+    "translate": "Translate to English",
+    "start": "Start",
+    "stop": "Stop",
+    "startHint": "Press Start or Space to begin",
+    "status": {
+      "idle": "Ready",
+      "starting-mic": "Waiting for microphone",
+      "waking-server": "Starting the server",
+      "connecting": "Connecting",
+      "live": "Listening",
+      "reconnecting": "Reconnecting",
+      "finishing": "Finishing the last sentence",
+      "stopped": "Stopped"
+    },
+    "empty": "Your transcript will appear here.",
+    "listening": "Listening…",
+    "detected": "Detected {language}",
+    "confidence": "{value}% confidence",
+    "captionMode": "Caption mode",
+    "newSession": "New session",
+    "elapsed": "Elapsed",
+    "level": "Input level",
+    "hints": {
+      "quiet": "Too quiet — move closer to the microphone.",
+      "clipping": "Too loud — the audio is clipping.",
+      "noise": "Lots of background noise — find a quieter spot if you can."
+    },
+    "errors": {
+      "mic-denied": "Microphone access was blocked. Allow it in your browser's site settings, then try again.",
+      "mic-unavailable": "No microphone was found, or another app is using it.",
+      "busy": "All live slots are in use right now. Try again in a minute, or upload a recording in File mode.",
+      "network": "The connection to the server was lost.",
+      "server": "Live transcription stopped: {message}",
+      "unsupported": "This browser cannot capture audio for live mode. Try a recent Chrome, Edge, Firefox or Safari."
+    },
+    "useFile": "Use File mode",
+    "retry": "Try again",
+    "limitReached": "Live sessions are limited to 5 minutes. What you said so far has been kept.",
+    "privacy": "Audio is streamed to the server for transcription and never stored."
+  },
+  "caption": {
+    "exit": "Exit caption mode",
+    "larger": "Larger text",
+    "smaller": "Smaller text",
+    "waiting": "Captions will appear here."
+  },
+  "file": {
+    "title": "Transcribe a file",
+    "subtitle": "Record or upload audio or video up to 5 minutes. WhatsApp voice notes work too.",
+    "record": "Record",
+    "upload": "Upload",
+    "samples": "Try a sample",
+    "dropTitle": "Drop a file here, or browse",
+    "dropDetail": "Audio up to 25 MB (wav, mp3, m4a, ogg, opus, flac, webm) or video up to 100 MB (mp4, mkv, mov).",
+    "browse": "Browse files",
+    "chosen": "Selected file",
+    "remove": "Remove",
+    "startRecording": "Start recording",
+    "stopRecording": "Stop recording",
+    "recording": "Recording",
+    "recorded": "Recording ready",
+    "recordAgain": "Record again",
+    "language": "Spoken language",
+    "output": "Output",
+    "outputs": {
+      "transcribe": "Transcript",
+      "translate": "English",
+      "both": "Both"
+    },
+    "submit": "Transcribe",
+    "processing": "Transcribing… this takes about half the length of the audio.",
+    "waking": "Starting the server, about 30–60 seconds. Your file will be sent as soon as it is ready.",
+    "errors": {
+      "type": "That file type is not supported.",
+      "audioSize": "Audio files can be up to 25 MB.",
+      "videoSize": "Video files can be up to 100 MB.",
+      "failed": "Transcription failed: {message}",
+      "rateLimited": "Too many requests. Wait a minute and try again."
+    },
+    "sampleCredit": "Samples from the FLEURS test set (CC BY 4.0)."
+  },
+  "result": {
+    "transcript": "Transcript",
+    "translation": "English translation",
+    "detected": "{language}",
+    "confidence": "{value}% confidence",
+    "duration": "{value} audio",
+    "processed": "Processed in {value}",
+    "copy": "Copy",
+    "copied": "Copied",
+    "download": "Download",
+    "roman": "Roman script",
+    "native": "Native script",
+    "lowConfidence": "Highlight unsure words",
+    "lowConfidenceHint": "Underlined words were recognised with low confidence. Click any word to fix it.",
+    "editHint": "Click a word to correct it.",
+    "listen": "Listen",
+    "stopListening": "Stop",
+    "editedNote": "Edited",
+    "noSpeech": "No speech was recognised.",
+    "save": "Saved to history",
+    "playFrom": "Play from {time}"
+  },
+  "feedback": {
+    "question": "Was this transcript accurate?",
+    "up": "Accurate",
+    "down": "Not accurate",
+    "thanks": "Thanks for the feedback.",
+    "correctTitle": "Help improve the model",
+    "correctDetail": "Fix the transcript below and send it. Only the text is sent, never your audio.",
+    "send": "Send",
+    "cancel": "Cancel",
+    "failed": "Could not send feedback. Try again later.",
+    "privacy": "Only the text is sent, never your audio."
+  },
+  "history": {
+    "title": "History",
+    "subtitle": "Sessions are saved only in this browser. Nothing is stored on the server.",
+    "empty": "No saved sessions yet. Transcripts from Live and File mode appear here.",
+    "open": "Open",
+    "rename": "Rename",
+    "delete": "Delete",
+    "deleteAll": "Delete all history",
+    "confirmDeleteAll": "Delete every saved session from this browser? This cannot be undone.",
+    "confirmDelete": "Delete this session?",
+    "live": "Live",
+    "file": "File",
+    "untitled": "Untitled session",
+    "back": "All sessions",
+    "notFound": "This session is no longer in your history.",
+    "renameLabel": "Session name",
+    "cancel": "Cancel"
+  },
+  "benchmarks": {
+    "title": "Benchmarks",
+    "subtitle": "How the fine-tuned model compares with Whisper on held-out test sets. All numbers come from the evaluation in the repository.",
+    "lowerBetter": "Lower is better",
+    "higherBetter": "Higher is better",
+    "wer": {
+      "title": "Word error rate by language",
+      "body": "Share of words the model gets wrong on the FLEURS test set. The fine-tuned model is a small model, the same size as Whisper small, and beats it on every language; Whisper large-v3 is ten times larger."
+    },
+    "noise": {
+      "title": "Accuracy in noise",
+      "body": "Average word error rate as background noise is mixed in at falling signal-to-noise ratios. 0 dB means the noise is as loud as the speech."
+    },
+    "lid": {
+      "title": "Language identification",
+      "body": "Which language the model detected (columns) for clips in each language (rows), over {n} test clips. It picks the right language {ours} of the time, against {small} for Whisper small and {large} for Whisper large-v3."
+    },
+    "translation": {
+      "title": "Translation to English",
+      "body": "BLEU score for speech translated straight to English. Fine-tuning on transcription costs some translation quality; this tracks how much."
+    },
+    "streaming": {
+      "title": "Live mode",
+      "body": "Live mode trades some accuracy for speed. This compares it with file mode on the same clips, and shows how long text takes to appear."
+    },
+    "speed": {
+      "title": "Speed and size",
+      "body": "Time to transcribe 30 seconds of audio, and the size of the model on disk."
+    },
+    "systems": {
+      "whisper-small": "Whisper small",
+      "whisper-large-v3": "Whisper large-v3",
+      "bhashascribe": "BhashaScribe"
+    },
+    "clean": "Clean",
+    "detected": "Detected",
+    "actual": "Actual",
+    "other": "Other",
+    "accuracy": "Accuracy",
+    "streamingWer": "Live",
+    "offlineWer": "File",
+    "firstWord": "First word appears",
+    "finalised": "Sentence finalised",
+    "flicker": "Text rewritten",
+    "sessions": "Concurrent sessions",
+    "p50": "Median",
+    "p95": "95th percentile",
+    "pending": "Not measured yet.",
+    "seconds": "{value} s",
+    "audio30": "30 s of audio",
+    "modelSize": "Model size",
+    "average": "Average",
+    "kathbathNoisy": "Kathbath noisy",
+    "generated": "Results from {date}",
+    "method": "Evaluation code and method",
+    "largeSubset": "Whisper large-v3 on {n} clips per language",
+    "flickerDetail": "Share of shown words later changed",
+    "capacity": "Sentence finalisation time with several people speaking at once (budget {budget} s)",
+    "cpu": "Laptop CPU",
+    "gpu": "GPU",
+    "speedNote": "One 30 s clip, beam search with 5 beams; int8 on a 12-thread laptop CPU, float16 on GPU. Decoding time grows with the amount of text written, so a model that drops words can look faster."
+  },
+  "about": {
+    "title": "About",
+    "subtitle": "BhashaScribe is a speech recognition system for five Indian languages, built on a fine-tuned Whisper model that runs on a small CPU server.",
+    "source": "Source code",
+    "modelCard": "Model card"
+  },
+  "common": {
+    "close": "Close",
+    "loading": "Loading…",
+    "error": "Something went wrong.",
+    "seconds": "{value} s",
+    "minutes": "{value} min"
+  },
+  "shortcuts": {
+    "title": "Keyboard shortcuts",
+    "space": "Start or stop live transcription",
+    "copy": "Copy the transcript",
+    "escape": "Exit caption mode"
+  },
+  "footer": {
+    "privacy": "Audio is processed in memory and never stored. History stays in your browser.",
+    "model": "Model",
+    "about": "About"
+  },
+  "player": {
+    "play": "Play",
+    "pause": "Pause"
+  }
+}
