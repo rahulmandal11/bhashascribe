@@ -46,6 +46,8 @@ hf_cache/
 *.webm
 *.mp4
 !**/tests/fixtures/**
+!docs/media/demo.mp4
+!scripts/video-clips/*.mp3
 
 # Editors / OS
 .vscode/
