@@ -4,7 +4,7 @@ FROM python:3.11-slim
 
 COPY --from=ghcr.io/astral-sh/uv:0.13 /uv /usr/local/bin/uv
 
-# Hugging Face Spaces run containers as uid 1000.
+# Run as an unprivileged user rather than root.
 RUN useradd --create-home --uid 1000 user
 USER user
 ENV HOME=/home/user \

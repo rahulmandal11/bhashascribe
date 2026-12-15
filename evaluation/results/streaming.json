@@ -40,7 +40,7 @@
       "live_sessions": 0,
       "live_sessions_limit": 4
     },
-    "note": "Laptop CPU (Intel i5-12450HX) with the model limited to 2 threads, approximating the free 2-vCPU Hugging Face Space; default live settings (greedy finals, 0.7 s endpoint pause, 12 s utterance cap)."
+    "note": "Laptop CPU (Intel i5-12450HX) with the model limited to 2 threads, approximating a small 2-vCPU server; default live settings (greedy finals, 0.7 s endpoint pause, 12 s utterance cap)."
   },
   "settings": {
     "chunk_ms": 250,

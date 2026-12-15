@@ -1,7 +1,7 @@
 """Stream an audio file to the live endpoint as a browser would, and print the replies.
 
     uv run python scripts/stream_file.py clip.wav --language auto --translate
-    uv run python scripts/stream_file.py clip.wav --url wss://<space>.hf.space/api/v1/stream
+    uv run python scripts/stream_file.py clip.wav --url ws://<host>:7860/api/v1/stream
 
 Audio is sent as 16 kHz mono PCM16 in 250 ms frames at real-time pace
 (`--fast` sends it as quickly as the server takes it).

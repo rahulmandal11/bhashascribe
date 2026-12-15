@@ -1,7 +1,7 @@
 """Efficiency (section 6.6): real-time factor, model size and peak memory.
 
 RTF = processing time / audio duration on a fixed ~30 s clip built from FLEURS
-test audio. Measured for every available device so CPU (what the free Space
+test audio. Measured for every available device so CPU (what a small server
 runs on) and GPU numbers are both reported.
 """
 

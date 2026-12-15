@@ -28,4 +28,4 @@ def test_clip_metrics_reads_latency_and_text_from_events() -> None:
 
 def test_http_base_follows_websocket_scheme() -> None:
     assert http_base("ws://127.0.0.1:7860/api/v1/stream") == "http://127.0.0.1:7860"
-    assert http_base("wss://x.hf.space/api/v1/stream") == "https://x.hf.space"
+    assert http_base("wss://api.example.com/api/v1/stream") == "https://api.example.com"

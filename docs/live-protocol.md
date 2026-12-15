@@ -90,8 +90,8 @@ client can show that live mode is busy before connecting.
 
 From `evaluation/results/streaming.json`: 10 FLEURS test clips per language,
 streamed in 250 ms frames at real-time pace to a backend limited to 2 CPU
-threads (a laptop i5-12450HX standing in for a 2-vCPU cloud instance such as a
-Hugging Face Space), with the language given and default live settings. The
+threads (a laptop i5-12450HX standing in for a small 2-vCPU
+server), with the language given and default live settings. The
 same clips were posted to `/transcribe` on the same server for the file-mode
 comparison.
 
