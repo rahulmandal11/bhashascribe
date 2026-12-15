@@ -24,7 +24,7 @@ class Settings(BaseSettings):
     # Transcriptions decoded at once; more only oversubscribes a small CPU.
     max_concurrent_jobs: int = 1
 
-    # Live sessions each keep a core busy re-decoding; two fit the free 2-vCPU Space.
+    # Live sessions each keep a core busy re-decoding; two fit a 2-vCPU machine.
     max_live_sessions: int = 2
     live_max_session_sec: float = 300.0
     live_idle_timeout_sec: float = 30.0
