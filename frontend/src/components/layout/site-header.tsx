@@ -33,7 +33,8 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
+    // "dark" scopes the dark palette to the header, so it reads as one slate band in both themes.
+    <header className="dark sticky top-0 z-40 bg-band text-foreground">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:shadow"
@@ -41,9 +42,11 @@ export function SiteHeader() {
         {t("skip")}
       </a>
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
-          <LogoMark className="size-6" />
-          <span>BhashaScribe</span>
+        <Link href="/" className="flex items-center gap-2">
+          <LogoMark className="size-7" />
+          <span className="font-heading text-xl font-semibold tracking-tight text-primary">
+            BhashaScribe
+          </span>
         </Link>
 
         <nav aria-label="Main" className="ml-4 hidden items-center gap-1 md:flex">
@@ -53,9 +56,9 @@ export function SiteHeader() {
               href={link.href}
               aria-current={isActive(pathname, link.href) ? "page" : undefined}
               className={cn(
-                "rounded-md px-3 py-1.5 text-sm transition-colors",
+                "relative px-3 py-1.5 text-sm transition-colors",
                 isActive(pathname, link.href)
-                  ? "bg-muted font-medium text-foreground"
+                  ? "font-medium text-foreground after:absolute after:inset-x-3 after:-bottom-[13px] after:h-0.5 after:rounded-full after:bg-primary"
                   : "text-muted-foreground hover:text-foreground",
               )}
             >

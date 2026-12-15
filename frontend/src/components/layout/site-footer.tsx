@@ -6,7 +6,7 @@ import { SITE } from "@/lib/site";
 export async function SiteFooter() {
   const t = await getTranslations("footer");
   return (
-    <footer className="border-t text-sm text-muted-foreground">
+    <footer className="dark bg-band text-sm text-muted-foreground">
       <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <p>{t("privacy")}</p>
         <nav aria-label="Footer" className="flex gap-4">

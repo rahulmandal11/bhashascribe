@@ -7,6 +7,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { LanguageSelect, languageName } from "@/components/language-select";
+import { PageHero } from "@/components/layout/page-hero";
 import { Feedback } from "@/components/transcript/feedback";
 import {
   TranscriptToolbar,
@@ -131,162 +132,160 @@ export function FileView() {
 
   const transcript = result?.transcript;
   return (
-    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 md:py-10">
-      <div className="mb-6 max-w-2xl">
-        <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
-        <p className="mt-1 text-muted-foreground">{t("subtitle")}</p>
-      </div>
-
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_17rem]">
-        <Tabs value={tab} onValueChange={setTab} className="min-w-0">
-          <TabsList>
-            <TabsTrigger value="upload">{t("upload")}</TabsTrigger>
-            <TabsTrigger value="record">{t("record")}</TabsTrigger>
-            <TabsTrigger value="samples">{t("samples")}</TabsTrigger>
-          </TabsList>
-          <TabsContent value="upload" className="mt-3">
-            <FileDrop file={tab === "upload" ? file : null} onFile={setFile} />
-          </TabsContent>
-          <TabsContent value="record" className="mt-3">
-            <Recorder onRecorded={setFile} />
-          </TabsContent>
-          <TabsContent value="samples" className="mt-3">
-            <ul className="divide-y rounded-lg border">
-              {samples.map((sample) => (
-                <li key={sample.file} className="flex items-center gap-3 px-4 py-3">
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium">
-                      {tLang(sample.language as "hi")}{" "}
-                      <span className="font-normal text-muted-foreground">
-                        · {clock(sample.seconds)}
-                      </span>
-                    </p>
-                    <p
-                      lang={sample.language}
-                      className="script-text truncate text-sm text-muted-foreground"
+    <>
+      <PageHero title={t("title")} subtitle={t("subtitle")} />
+      <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 md:py-10">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_17rem]">
+          <Tabs value={tab} onValueChange={setTab} className="min-w-0">
+            <TabsList>
+              <TabsTrigger value="upload">{t("upload")}</TabsTrigger>
+              <TabsTrigger value="record">{t("record")}</TabsTrigger>
+              <TabsTrigger value="samples">{t("samples")}</TabsTrigger>
+            </TabsList>
+            <TabsContent value="upload" className="mt-3">
+              <FileDrop file={tab === "upload" ? file : null} onFile={setFile} />
+            </TabsContent>
+            <TabsContent value="record" className="mt-3">
+              <Recorder onRecorded={setFile} />
+            </TabsContent>
+            <TabsContent value="samples" className="mt-3">
+              <ul className="divide-y rounded-lg border">
+                {samples.map((sample) => (
+                  <li key={sample.file} className="flex items-center gap-3 px-4 py-3">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-medium">
+                        {tLang(sample.language as "hi")}{" "}
+                        <span className="font-normal text-muted-foreground">
+                          · {clock(sample.seconds)}
+                        </span>
+                      </p>
+                      <p
+                        lang={sample.language}
+                        className="script-text truncate text-sm text-muted-foreground"
+                      >
+                        {sample.reference}
+                      </p>
+                    </div>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      disabled={mutation.isPending}
+                      onClick={() => void runSample(sample.file)}
                     >
-                      {sample.reference}
-                    </p>
-                  </div>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    disabled={mutation.isPending}
-                    onClick={() => void runSample(sample.file)}
-                  >
-                    <Play />
-                    {t("submit")}
-                  </Button>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-2 text-xs text-muted-foreground">{t("sampleCredit")}</p>
-          </TabsContent>
-        </Tabs>
+                      <Play />
+                      {t("submit")}
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 text-xs text-muted-foreground">{t("sampleCredit")}</p>
+            </TabsContent>
+          </Tabs>
 
-        <aside className="space-y-5">
-          <div className="space-y-2">
-            <Label htmlFor="file-language">{t("language")}</Label>
-            <LanguageSelect id="file-language" value={language} onChange={setLanguage} />
-          </div>
-          <div className="space-y-2">
-            <Label id="file-output">{t("output")}</Label>
-            <ToggleGroup
-              type="single"
-              variant="outline"
-              value={task}
-              onValueChange={(value) => value && setTask(value as Task)}
-              aria-labelledby="file-output"
-              className="w-full"
-            >
-              {(["transcribe", "translate", "both"] as Task[]).map((option) => (
-                <ToggleGroupItem key={option} value={option} className="flex-1 text-xs">
-                  {t(`outputs.${option}`)}
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
-          </div>
-          {tab !== "samples" && (
-            <Button
-              className="h-10 w-full"
-              disabled={!file || mutation.isPending}
-              onClick={() => file && mutation.mutate({ file, language, task })}
-            >
-              {mutation.isPending && <Loader2 className="animate-spin" />}
-              {t("submit")}
-            </Button>
-          )}
-          {mutation.isPending && (
-            <p role="status" className="text-sm text-muted-foreground">
-              {waking ? t("waking") : t("processing")}
-            </p>
-          )}
-          {errorText && (
-            <p role="alert" className="flex gap-2 text-sm text-destructive">
-              <AlertCircle className="mt-0.5 size-4 shrink-0" />
-              {errorText}
-            </p>
-          )}
-        </aside>
-      </div>
+          <aside className="space-y-5">
+            <div className="space-y-2">
+              <Label htmlFor="file-language">{t("language")}</Label>
+              <LanguageSelect id="file-language" value={language} onChange={setLanguage} />
+            </div>
+            <div className="space-y-2">
+              <Label id="file-output">{t("output")}</Label>
+              <ToggleGroup
+                type="single"
+                variant="outline"
+                value={task}
+                onValueChange={(value) => value && setTask(value as Task)}
+                aria-labelledby="file-output"
+                className="w-full"
+              >
+                {(["transcribe", "translate", "both"] as Task[]).map((option) => (
+                  <ToggleGroupItem key={option} value={option} className="flex-1 text-xs">
+                    {t(`outputs.${option}`)}
+                  </ToggleGroupItem>
+                ))}
+              </ToggleGroup>
+            </div>
+            {tab !== "samples" && (
+              <Button
+                className="h-10 w-full"
+                disabled={!file || mutation.isPending}
+                onClick={() => file && mutation.mutate({ file, language, task })}
+              >
+                {mutation.isPending && <Loader2 className="animate-spin" />}
+                {t("submit")}
+              </Button>
+            )}
+            {mutation.isPending && (
+              <p role="status" className="text-sm text-muted-foreground">
+                {waking ? t("waking") : t("processing")}
+              </p>
+            )}
+            {errorText && (
+              <p role="alert" className="flex gap-2 text-sm text-destructive">
+                <AlertCircle className="mt-0.5 size-4 shrink-0" />
+                {errorText}
+              </p>
+            )}
+          </aside>
+        </div>
 
-      {result && transcript && (
-        <section
-          ref={resultsRef}
-          aria-label={tResult("transcript")}
-          className="mt-10 scroll-mt-20 space-y-5 border-t pt-8"
-        >
-          <div className="flex flex-wrap items-center gap-2 text-sm">
-            <Badge variant="secondary" className="font-normal">
-              {languageName(tLang, transcript.language)}
-              {transcript.languageConfidence !== null && (
+        {result && transcript && (
+          <section
+            ref={resultsRef}
+            aria-label={tResult("transcript")}
+            className="mt-10 scroll-mt-20 space-y-5 border-t pt-8"
+          >
+            <div className="flex flex-wrap items-center gap-2 text-sm">
+              <Badge variant="secondary" className="font-normal">
+                {languageName(tLang, transcript.language)}
+                {transcript.languageConfidence !== null && (
+                  <span className="text-muted-foreground">
+                    · {tResult("confidence", { value: percent(transcript.languageConfidence) })}
+                  </span>
+                )}
+              </Badge>
+              {transcript.durationSec !== null && (
                 <span className="text-muted-foreground">
-                  · {tResult("confidence", { value: percent(transcript.languageConfidence) })}
+                  {tResult("duration", { value: clock(transcript.durationSec) })}
                 </span>
               )}
-            </Badge>
-            {transcript.durationSec !== null && (
               <span className="text-muted-foreground">
-                {tResult("duration", { value: clock(transcript.durationSec) })}
+                · {tResult("processed", { value: `${result.processingSec.toFixed(1)} s` })}
               </span>
+            </div>
+
+            <WaveformPlayer
+              ref={player}
+              src={result.url}
+              video={isVideo(result.file)}
+              onTime={setTime}
+            />
+
+            <TranscriptToolbar
+              transcript={transcript}
+              options={view}
+              onOptions={setView}
+              fileName={slug(result.file.name.replace(/\.[^.]+$/, ""), "transcript")}
+            />
+            {transcript.segments.some((s) => s.words.length) && (
+              <p className="text-xs text-muted-foreground">{tResult("lowConfidenceHint")}</p>
             )}
-            <span className="text-muted-foreground">
-              · {tResult("processed", { value: `${result.processingSec.toFixed(1)} s` })}
-            </span>
-          </div>
 
-          <WaveformPlayer
-            ref={player}
-            src={result.url}
-            video={isVideo(result.file)}
-            onTime={setTime}
-          />
+            <TranscriptView
+              transcript={transcript}
+              options={view}
+              onEdit={edit}
+              currentTime={time}
+              onSeek={(seconds) => player.current?.seek(seconds)}
+              empty={tResult("noSpeech")}
+            />
 
-          <TranscriptToolbar
-            transcript={transcript}
-            options={view}
-            onOptions={setView}
-            fileName={slug(result.file.name.replace(/\.[^.]+$/, ""), "transcript")}
-          />
-          {transcript.segments.some((s) => s.words.length) && (
-            <p className="text-xs text-muted-foreground">{tResult("lowConfidenceHint")}</p>
-          )}
-
-          <TranscriptView
-            transcript={transcript}
-            options={view}
-            onEdit={edit}
-            currentTime={time}
-            onSeek={(seconds) => player.current?.seek(seconds)}
-            empty={tResult("noSpeech")}
-          />
-
-          <div className="border-t pt-4">
-            <Feedback key={result.historyId} transcript={transcript} />
-          </div>
-          <p className="text-xs text-muted-foreground">{tHistory("subtitle")}</p>
-        </section>
-      )}
-    </div>
+            <div className="border-t pt-4">
+              <Feedback key={result.historyId} transcript={transcript} />
+            </div>
+            <p className="text-xs text-muted-foreground">{tHistory("subtitle")}</p>
+          </section>
+        )}
+      </div>
+    </>
   );
 }

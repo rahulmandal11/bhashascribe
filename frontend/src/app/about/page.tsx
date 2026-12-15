@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { PageHero } from "@/components/layout/page-hero";
 import { SITE } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -264,25 +265,26 @@ export default async function AboutPage() {
   const locale = await getLocale();
   const copy = locale === "hi" ? HI : EN;
   return (
-    <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 md:py-10">
-      <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
-      <p className="mt-2 text-lg leading-relaxed text-muted-foreground">{t("subtitle")}</p>
-      <div className="mt-10 space-y-10">
-        {copy.sections.map((section) => (
-          <section key={section.title} className="grid gap-3 md:grid-cols-[10rem_1fr] md:gap-8">
-            <h2 className="font-semibold">{section.title}</h2>
-            <div className="space-y-3 leading-relaxed text-foreground/85">{section.body}</div>
-          </section>
-        ))}
+    <>
+      <PageHero title={t("title")} subtitle={t("subtitle")} width="max-w-3xl" />
+      <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 md:py-10">
+        <div className="mt-4 space-y-10">
+          {copy.sections.map((section) => (
+            <section key={section.title} className="grid gap-3 md:grid-cols-[10rem_1fr] md:gap-8">
+              <h2 className="text-xl font-semibold text-[var(--hero-title)]">{section.title}</h2>
+              <div className="space-y-3 leading-relaxed text-foreground/85">{section.body}</div>
+            </section>
+          ))}
+        </div>
+        <div className="mt-12 flex flex-wrap gap-x-6 gap-y-2 border-t pt-6 text-sm">
+          <a href={SITE.repo} className={external}>
+            {t("source")}
+          </a>
+          <a href={SITE.model} className={external}>
+            {t("modelCard")}
+          </a>
+        </div>
       </div>
-      <div className="mt-12 flex flex-wrap gap-x-6 gap-y-2 border-t pt-6 text-sm">
-        <a href={SITE.repo} className={external}>
-          {t("source")}
-        </a>
-        <a href={SITE.model} className={external}>
-          {t("modelCard")}
-        </a>
-      </div>
-    </div>
+    </>
   );
 }

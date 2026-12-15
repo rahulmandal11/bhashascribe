@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import {
+  Fraunces,
   IBM_Plex_Mono,
   IBM_Plex_Sans,
   IBM_Plex_Sans_Devanagari,
   Noto_Sans_Bengali,
   Noto_Sans_Gujarati,
   Noto_Sans_Tamil,
+  Tiro_Devanagari_Hindi,
 } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -33,6 +35,18 @@ const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
   variable: "--font-plex-mono",
+});
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-fraunces",
+  axes: ["SOFT", "opsz"],
+});
+// Headings in the Hindi interface; English pages never request it.
+const tiroDevanagari = Tiro_Devanagari_Hindi({
+  subsets: ["devanagari"],
+  weight: "400",
+  variable: "--font-tiro-devanagari",
+  preload: false,
 });
 // Transcript scripts load only on pages that show them.
 const notoBengali = Noto_Sans_Bengali({
@@ -68,8 +82,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fcfcfa" },
-    { media: "(prefers-color-scheme: dark)", color: "#1b1a18" },
+    { media: "(prefers-color-scheme: light)", color: "#26353c" },
+    { media: "(prefers-color-scheme: dark)", color: "#161f24" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -85,6 +99,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         plexSans.variable,
         plexDevanagari.variable,
         plexMono.variable,
+        fraunces.variable,
+        tiroDevanagari.variable,
         notoBengali.variable,
         notoGujarati.variable,
         notoTamil.variable,
